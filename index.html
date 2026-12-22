@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#E8EDF3" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>DSA Drill</title>
+    <link
+      rel="manifest"
+      href='data:application/manifest+json,{"name":"DSA Drill","short_name":"DSA Drill","start_url":".","display":"standalone","background_color":"#E8EDF3","theme_color":"#1E40AF"}'
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --desk: #e8edf3;
+        --paper: #fcfdfe;
+        --paper-muted: #f1f5f9;
+        --ink: #0f172a;
+        --ink-soft: #475569;
+        --rule: #cbd5e1;
+        --cobalt: #1e40af;
+        --cobalt-soft: #dbeafe;
+        --trap: #be123c;
+        --trap-soft: #ffe4e6;
+        --amber: #b45309;
+        --pine: #047857;
+        --pine-soft: #d1fae5;
+        --font-display: "Space Grotesk", system-ui, sans-serif;
+        --font-body: "IBM Plex Sans", system-ui, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background:
+          radial-gradient(circle at 1px 1px, #cbd5e1 1px, transparent 0) 0 0 /
+            22px 22px,
+          var(--desk);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 15px;
+        line-height: 1.55;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 16px 14px 40px;
+      }
+
+      .shell {
+        width: 100%;
+        max-width: 620px;
+      }
+
+      /* Top utility bar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding: 0 2px;
+      }
+
+      .brand {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.05rem;
+        letter-spacing: -0.02em;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .metrics {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+      }
+
+      .pill {
+        background: var(--paper);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        padding: 4px 8px;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .pill-streak {
+        border-color: #a7f3d0;
+        background: var(--pine-soft);
+        color: var(--pine);
+        font-weight: 600;
+      }
+      .pill-err {
+        border-color: #fecdd3;
+        background: var(--trap-soft);
+        color: var(--trap);
+      }
+
+      .icon-btn {
+        appearance: none;
+        background: var(--paper);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        padding: 5px 10px;
+        font-family: var(--font-body);
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .icon-btn:hover {
+        border-color: var(--cobalt);
+        color: var(--cobalt);
+      }
+      .icon-btn:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--cobalt);
+        outline-offset: 2px;
+      }
+
+      /* Tactile index card */
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--rule);
+        border-top: 4px solid var(--cobalt);
+        border-radius: 10px;
+        box-shadow:
+          0 10px 28px rgba(15, 23, 42, 0.08),
+          0 2px 4px rgba(15, 23, 42, 0.04);
+        overflow: hidden;
+      }
+
+      .card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 20px;
+        border-bottom: 1px solid var(--paper-muted);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink-soft);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .card-body {
+        padding: 20px;
+      }
+
+      .problem-title {
+        font-family: var(--font-display);
+        font-size: 1.45rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        margin: 0 0 10px;
+        line-height: 1.2;
+      }
+
+      .problem-prompt {
+        margin: 0 0 18px;
+        color: var(--ink);
+        font-size: 0.98rem;
+      }
+
+      .guess-label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        margin-bottom: 6px;
+      }
+
+      .guess-input {
+        width: 100%;
+        min-height: 76px;
+        padding: 10px 12px;
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        color: var(--ink);
+        background: #fff;
+        resize: vertical;
+      }
+
+      .actions-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .btn-primary {
+        flex: 1;
+        min-height: 44px;
+        border: none;
+        border-radius: 8px;
+        background: var(--cobalt);
+        color: #fff;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn-primary:hover {
+        filter: brightness(1.08);
+      }
+      .btn-primary:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .btn-secondary {
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        background: var(--paper-muted);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn-secondary:hover {
+        border-color: var(--cobalt);
+        color: var(--cobalt);
+      }
+      .btn-secondary:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      /* Signature Verdict Stamp */
+      .reveal {
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1px dashed var(--rule);
+        animation: stampIn 180ms ease-out;
+      }
+
+      @keyframes stampIn {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          animation: none;
+        }
+      }
+
+      .verdict-stamp {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 12px 14px;
+        border: 2px solid var(--cobalt);
+        border-radius: 8px;
+        background: var(--cobalt-soft);
+        margin-bottom: 14px;
+      }
+
+      .verdict-pattern {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.12rem;
+        color: var(--cobalt);
+      }
+
+      .verdict-complexity {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--ink);
+        background: var(--paper);
+        padding: 3px 8px;
+        border-radius: 5px;
+        border: 1px solid #bfdbfe;
+      }
+
+      .callout {
+        padding: 10px 12px;
+        border-radius: 7px;
+        margin-bottom: 10px;
+        font-size: 0.9rem;
+      }
+      .callout strong {
+        display: block;
+        font-size: 0.74rem;
+        font-family: var(--font-mono);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 3px;
+      }
+      .callout-trap {
+        background: var(--trap-soft);
+        border-left: 3px solid var(--trap);
+      }
+      .callout-trap strong {
+        color: var(--trap);
+      }
+      .callout-cpp {
+        background: var(--paper-muted);
+        border-left: 3px solid var(--ink-soft);
+      }
+      .callout-cpp strong {
+        color: var(--ink-soft);
+      }
+      .callout-ai {
+        background: #eef2ff;
+        border-left: 3px solid var(--cobalt);
+        white-space: pre-wrap;
+      }
+      .callout-ai strong {
+        color: var(--cobalt);
+      }
+
+      /* FSRS Rating Bar */
+      .rate-prompt {
+        font-size: 0.78rem;
+        font-family: var(--font-mono);
+        color: var(--ink-soft);
+        margin: 16px 0 8px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .rate-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+
+      .rate-btn {
+        min-height: 52px;
+        border-radius: 8px;
+        border: 1px solid var(--rule);
+        background: #fff;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        font-family: var(--font-body);
+        font-weight: 600;
+        font-size: 0.88rem;
+        color: var(--ink);
+      }
+      .rate-btn span {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 400;
+        color: var(--ink-soft);
+      }
+      .rate-again:hover {
+        border-color: var(--trap);
+        background: var(--trap-soft);
+        color: var(--trap);
+      }
+      .rate-hard:hover {
+        border-color: var(--amber);
+        background: #fef3c7;
+        color: var(--amber);
+      }
+      .rate-good:hover {
+        border-color: var(--pine);
+        background: var(--pine-soft);
+        color: var(--pine);
+      }
+      .rate-easy:hover {
+        border-color: var(--cobalt);
+        background: var(--cobalt-soft);
+        color: var(--cobalt);
+      }
+
+      /* Weakness Strip (below card) */
+      .radar {
+        margin-top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .radar-chip {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        padding: 3px 8px;
+        border-radius: 5px;
+        background: var(--paper);
+        border: 1px solid var(--rule);
+        color: var(--ink-soft);
+      }
+      .radar-weak {
+        border-color: #fda4af;
+        color: var(--trap);
+        background: #fff1f2;
+      }
+
+      /* Settings panel */
+      .settings {
+        margin-bottom: 14px;
+        background: var(--paper);
+        border: 1px solid var(--rule);
+        border-radius: 10px;
+        padding: 16px 18px;
+      }
+      .settings h2 {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        margin: 0 0 12px;
+      }
+      .field {
+        margin-bottom: 10px;
+      }
+      .field label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        margin-bottom: 4px;
+      }
+      .field input {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+      }
+
+      .done-box {
+        text-align: center;
+        padding: 26px 16px;
+      }
+      .done-box h2 {
+        font-family: var(--font-display);
+        margin: 0 0 6px;
+      }
+      .done-box p {
+        color: var(--ink-soft);
+        margin: 0 0 16px;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">DSA Drill</div>
+        <div class="metrics">
+          <span id="streakPill" class="pill pill-streak">0d</span>
+          <span id="duePill" class="pill">0 due</span>
+          <span id="syncPill" class="pill">Local</span>
+          <button id="settingsBtn" class="icon-btn" type="button">Setup</button>
+        </div>
+      </header>
+
+      <section
+        id="settingsPanel"
+        class="settings hidden"
+        aria-label="Sync and AI setup"
+      >
+        <h2>Sync &amp; Groq Setup</h2>
+        <div class="field">
+          <label for="gistId">GitHub Gist ID</label>
+          <input
+            id="gistId"
+            type="text"
+            placeholder="e.g. a1b2c3d4e5f6..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="field">
+          <label for="gistToken">GitHub Token (gist scope only)</label>
+          <input
+            id="gistToken"
+            type="password"
+            placeholder="ghp_..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="field">
+          <label for="groqKey"
+            >Groq API Key (optional, on-demand critique)</label
+          >
+          <input
+            id="groqKey"
+            type="password"
+            placeholder="gsk_..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="field">
+          <label for="groqModel">Groq Model</label>
+          <input id="groqModel" type="text" value="llama-3.3-70b-versatile" />
+        </div>
+        <div class="actions-row">
+          <button id="saveSettingsBtn" class="btn-primary" type="button">
+            Save &amp; sync
+          </button>
+          <button id="closeSettingsBtn" class="btn-secondary" type="button">
+            Close
+          </button>
+        </div>
+      </section>
+
+      <article id="cardBox" class="card">
+        <div class="card-head">
+          <span id="queueTag">Loading…</span>
+          <span id="cardCounter"></span>
+        </div>
+        <div id="drillView" class="card-body">
+          <h1 id="problemTitle" class="problem-title"></h1>
+          <p id="problemPrompt" class="problem-prompt"></p>
+
+          <label class="guess-label" for="guessInput"
+            >Your pattern &amp; complexity guess</label
+          >
+          <textarea
+            id="guessInput"
+            class="guess-input"
+            placeholder="e.g. 1D DP, O(n) time / O(1) space"
+          ></textarea>
+
+          <div class="actions-row">
+            <button id="revealBtn" class="btn-primary" type="button">
+              Check pattern
+            </button>
+          </div>
+
+          <div id="revealBlock" class="reveal hidden">
+            <div class="verdict-stamp">
+              <span id="verdictPattern" class="verdict-pattern"></span>
+              <span id="verdictComplexity" class="verdict-complexity"></span>
+            </div>
+
+            <div class="callout callout-trap">
+              <strong>Why the decoy fails</strong>
+              <span id="verdictTrap"></span>
+            </div>
+
+            <div class="callout callout-cpp">
+              <strong>C++ OA gotcha</strong>
+              <span id="verdictCpp"></span>
+            </div>
+
+            <div id="aiBox" class="callout callout-ai hidden">
+              <strong>Groq critique</strong>
+              <span id="aiText"></span>
+            </div>
+
+            <div class="rate-prompt">
+              <span>Rate recall to schedule next review</span>
+              <span>Keys: 1–4</span>
+            </div>
+            <div class="rate-grid">
+              <button class="rate-btn rate-again" data-rating="1" type="button">
+                Again<span id="int1"></span>
+              </button>
+              <button class="rate-btn rate-hard" data-rating="2" type="button">
+                Hard<span id="int2"></span>
+              </button>
+              <button class="rate-btn rate-good" data-rating="3" type="button">
+                Good<span id="int3"></span>
+              </button>
+              <button class="rate-btn rate-easy" data-rating="4" type="button">
+                Easy<span id="int4"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="doneView" class="done-box hidden">
+          <h2>Queue clear for today</h2>
+          <p id="doneSub"></p>
+          <button
+            id="drillAheadBtn"
+            class="btn-primary"
+            type="button"
+            style="max-width: 240px"
+          >
+            Drill 1 new problem
+          </button>
+        </div>
+      </article>
+
+      <section
+        id="radarStrip"
+        class="radar"
+        aria-label="Pattern accuracy"
+      ></section>
+    </main>
+
+    <script type="module">
+      import {
+        fsrs,
+        createEmptyCard,
+        Rating,
+      } from "https://esm.sh/ts-fsrs@4.5.2";
+
+      const scheduler = fsrs();
+      const CFG_KEY = "dsa_drill_cfg_v1";
+      const STATE_KEY = "dsa_drill_state_v1";
+
+      // Built-in starter bank (overridden automatically if ./problems.json exists in the repo)
+      // Pre-seeded covered:true cards start due today for quick re-calibration.
+      const DEFAULT_PROBLEMS = [
+        {
+          id: "max-subarray",
+          title: "Maximum Subarray",
+          prompt:
+            "Given an integer array (positives and negatives), return the largest sum of any contiguous subarray.",
+          pattern: "1D DP (Kadane)",
+          complexity: "O(n) / O(1)",
+          trap: "Sliding Window breaks because negative numbers make shrinking non-monotonic.",
+          cpp: "Initialize best = nums[0], not 0—all-negative arrays will fail otherwise.",
+          covered: true,
+        },
+        {
+          id: "house-robber",
+          title: "House Robber",
+          prompt:
+            "Given non-negative values in a line, pick a subset with maximum sum without picking two adjacent elements.",
+          pattern: "1D DP",
+          complexity: "O(n) / O(1)",
+          trap: "Greedy alternating sums miss cases where skipping two houses unlocks a larger total.",
+          cpp: "Only track prev2 and prev1 instead of allocating a full vector<int> dp.",
+          covered: true,
+        },
+        {
+          id: "coin-change",
+          title: "Coin Change",
+          prompt:
+            "Given coin denominations and a target amount, return the fewest coins needed to make the amount (or -1).",
+          pattern: "1D DP (Unbounded Knapsack)",
+          complexity: "O(n·amount) / O(amount)",
+          trap: "Greedy largest-coin-first fails on non-canonical sets like [1, 3, 4] for amount 6.",
+          cpp: "Initialize dp with amount + 1 instead of INT_MAX to avoid +1 overflow.",
+          covered: true,
+        },
+        {
+          id: "climbing-stairs",
+          title: "Climbing Stairs",
+          prompt:
+            "You can climb 1 or 2 steps at a time. Count distinct ways to reach step n.",
+          pattern: "1D DP",
+          complexity: "O(n) / O(1)",
+          trap: "Naive recursion recalculates overlapping subproblems in O(2^n).",
+          cpp: "Use long long if constraints allow n > 45.",
+          covered: true,
+        },
+        {
+          id: "course-schedule",
+          title: "Course Schedule",
+          prompt:
+            "Given n courses and prerequisite pairs [a, b], determine whether all courses can be finished.",
+          pattern: "Graphs (Topological Sort)",
+          complexity: "O(V + E) / O(V + E)",
+          trap: "Plain visited DFS misses cycles in directed graphs; you need 3 states or Kahn's in-degree queue.",
+          cpp: "Kahn's BFS with vector<int> indeg(n, 0) avoids recursion stack overflow on deep graphs.",
+          covered: true,
+        },
+        {
+          id: "word-search",
+          title: "Word Search",
+          prompt:
+            "Given an m×n character grid and a string, return true if the word exists via adjacent cells without reusing a cell.",
+          pattern: "DFS + Backtracking",
+          complexity: "O(m·n·3^L) / O(L)",
+          trap: "DP fails because valid paths depend on which exact cells are currently visited.",
+          cpp: "Mark grid[r][c] = '#' in place and restore on backtrack—zero extra visited array.",
+          covered: true,
+        },
+        {
+          id: "number-of-islands",
+          title: "Number of Islands",
+          prompt:
+            "Given a 2D grid of '1's (land) and '0's (water), count the number of connected islands.",
+          pattern: "Graphs (Grid DFS/BFS)",
+          complexity: "O(m·n) / O(m·n)",
+          trap: "Forgetting to mark cells visited before pushing to BFS queue causes duplicate pushes and TLE.",
+          cpp: "Use const int dr[4]={-1,1,0,0}, dc[4]={0,0,-1,1} for clean 4-way loops.",
+          covered: true,
+        },
+        {
+          id: "merge-intervals",
+          title: "Merge Intervals",
+          prompt:
+            "Given a list of [start, end] intervals, merge all overlapping intervals and return the disjoint result.",
+          pattern: "Intervals (Sort + Sweep)",
+          complexity: "O(n log n) / O(n)",
+          trap: "Merging without sorting by start time first misses transitive overlaps.",
+          cpp: "Compare next[0] <= res.back()[1], then update res.back()[1] = max(res.back()[1], next[1]).",
+          covered: true,
+        },
+        {
+          id: "kth-largest",
+          title: "Kth Largest Element",
+          prompt:
+            "Given an unsorted array and integer k, return the kth largest element without fully sorting if possible.",
+          pattern: "Heaps (Min-Heap of size k)",
+          complexity: "O(n log k) / O(k)",
+          trap: "Using a max-heap of all n elements wastes memory and loses the streaming O(k) advantage.",
+          cpp: "C++ priority_queue is a max-heap by default; use priority_queue<int, vector<int>, greater<int>>.",
+          covered: true,
+        },
+        {
+          id: "rotated-search",
+          title: "Search in Rotated Sorted Array",
+          prompt:
+            "Given a strictly increasing array rotated at an unknown pivot, find target's index in logarithmic time.",
+          pattern: "Binary Search",
+          complexity: "O(log n) / O(1)",
+          trap: "Checking only nums[mid] vs target fails; you must first identify which half is sorted.",
+          cpp: "Use <= in nums[l] <= nums[mid] so 2-element subarrays classify the left half properly.",
+          covered: true,
+        },
+        {
+          id: "linked-list-cycle",
+          title: "Linked List Cycle",
+          prompt:
+            "Given the head of a singly linked list, determine if it contains a cycle using constant extra space.",
+          pattern: "Fast & Slow Pointers",
+          complexity: "O(n) / O(1)",
+          trap: "A hash set works in O(n) space, violating the O(1) space constraint.",
+          cpp: "Loop condition must check while (fast && fast->next) before dereferencing fast->next->next.",
+          covered: true,
+        },
+        {
+          id: "group-anagrams",
+          title: "Group Anagrams",
+          prompt:
+            "Given an array of strings, group all strings that are anagrams of each other.",
+          pattern: "Hash Map",
+          complexity: "O(n·k log k) / O(n·k)",
+          trap: "Pairwise character comparisons degrade to O(n^2·k).",
+          cpp: "unordered_map<string, vector<string>> keyed by sorted copy is fastest to write in an OA.",
+          covered: true,
+        },
+        {
+          id: "product-except-self",
+          title: "Product of Array Except Self",
+          prompt:
+            "Return an array where output[i] is the product of all elements except nums[i], without using division.",
+          pattern: "Prefix / Suffix Product",
+          complexity: "O(n) / O(1) extra",
+          trap: "Multiplying everything and dividing by nums[i] crashes on zeros and breaks the rule.",
+          cpp: "Build prefix products in res[], then sweep right-to-left multiplying by a running suffix int.",
+          covered: true,
+        },
+        {
+          id: "longest-consecutive",
+          title: "Longest Consecutive Sequence",
+          prompt:
+            "Given an unsorted integer array, return the length of the longest consecutive elements sequence in O(n) time.",
+          pattern: "Hash Set",
+          complexity: "O(n) / O(n)",
+          trap: "Sorting gives O(n log n); inner while-loop is only O(n) total if you start strictly when (x - 1) is absent.",
+          cpp: "Iterate over the unordered_set (not the raw vector) to avoid re-scanning duplicates.",
+          covered: true,
+        },
+        // Fresh backlog & Tier 1 blind-spot targets
+        {
+          id: "subarray-sum-k",
+          title: "Subarray Sum Equals K",
+          prompt:
+            "Given an integer array (with negatives) and k, count total contiguous subarrays whose sum equals k.",
+          pattern: "Prefix Sums + Hash Map",
+          complexity: "O(n) / O(n)",
+          trap: "Sliding Window fails when negatives exist because expanding/shrinking isn't monotonic.",
+          cpp: "Seed mp[0] = 1 before looping and use long long for the running prefix sum.",
+        },
+        {
+          id: "rotting-oranges",
+          title: "Rotting Oranges",
+          prompt:
+            "In a grid of fresh/rotten oranges, rotten ones spread 4-directionally each minute. Return minutes until none are fresh, or -1.",
+          pattern: "Graphs (Multi-source BFS)",
+          complexity: "O(m·n) / O(m·n)",
+          trap: "DFS doesn't track simultaneous wave propagation; single-source BFS repeats work.",
+          cpp: "Push all initial rotten cells into the queue at t=0 and decrement a fresh counter on infect.",
+        },
+        {
+          id: "top-k-frequent",
+          title: "Top K Frequent Elements",
+          prompt:
+            "Given an integer array and k, return the k most frequent elements in better than O(n log n) time.",
+          pattern: "Heaps / Bucket Sort",
+          complexity: "O(n log k) or O(n)",
+          trap: "Sorting the frequency map directly is O(n log n).",
+          cpp: "With min-heap, store pair<int,int>{freq, val} so the default pair comparator orders by frequency.",
+        },
+        {
+          id: "lis",
+          title: "Longest Increasing Subsequence",
+          prompt:
+            "Given an integer array, return the length of the longest strictly increasing subsequence.",
+          pattern: "1D DP / Patience Binary Search",
+          complexity: "O(n log n) / O(n)",
+          trap: "Greedy picking the next larger element misses longer subsequences starting later.",
+          cpp: "Use lower_bound on a tails vector for strictly increasing; upper_bound for non-decreasing.",
+        },
+        {
+          id: "decode-ways",
+          title: "Decode Ways",
+          prompt:
+            "Digits '1'-'26' map to 'A'-'Z'. Given a digit string, count total ways to decode it.",
+          pattern: "1D DP",
+          complexity: "O(n) / O(1)",
+          trap: "Greedy grouping misses overlapping 1-digit and 2-digit splits; '0' cannot stand alone.",
+          cpp: "Handle s[i] == '0' explicitly before adding dp[i-1], and check two-digit range 10..26.",
+        },
+        {
+          id: "merge-k-lists",
+          title: "Merge k Sorted Lists",
+          prompt:
+            "Given k sorted linked lists, merge them into one sorted linked list.",
+          pattern: "Heaps (Min-Heap)",
+          complexity: "O(N log k) / O(k)",
+          trap: "Merging lists one-by-one into a growing list degrades to O(N·k).",
+          cpp: "Pass a custom lambda comparator to priority_queue<ListNode*, vector<ListNode*>, decltype(cmp)>.",
+        },
+        {
+          id: "network-delay",
+          title: "Network Delay Time",
+          prompt:
+            "Given a weighted directed graph with positive weights and source node k, return time for all nodes to receive the signal.",
+          pattern: "Graphs (Dijkstra)",
+          complexity: "O((V + E) log V)",
+          trap: "Plain BFS ignores edge weights and finds fewest hops, not shortest time.",
+          cpp: "Skip stale heap entries with if (d > dist[u]) continue; to prevent TLE.",
+        },
+        {
+          id: "word-break",
+          title: "Word Break",
+          prompt:
+            "Given string s and a dictionary of words, return true if s can be segmented into a sequence of dictionary words.",
+          pattern: "1D DP",
+          complexity: "O(n^2·L) / O(n)",
+          trap: "Greedy longest-match fails on cases like 'aaaaaaa' with dict ['aaa', 'aaaa'].",
+          cpp: "Put dictionary words in unordered_set<string> and break the inner loop as soon as dp[i] becomes true.",
+        },
+      ];
+
+      // --- Helpers ---
+      const $ = (id) => document.getElementById(id);
+
+      function istDateString(offsetDays = 0) {
+        const d = new Date(Date.now() + offsetDays * 86400000);
+        return new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Kolkata",
+        }).format(d);
+      }
+
+      function hydrateCard(raw) {
+        if (!raw) return createEmptyCard(new Date());
+        return {
+          ...raw,
+          due: new Date(raw.due),
+          last_review: raw.last_review ? new Date(raw.last_review) : undefined,
+        };
+      }
+
+      function formatInterval(dueDate, now) {
+        const mins = Math.max(1, Math.round((dueDate - now) / 60000));
+        if (mins < 60) return `${mins}m`;
+        const hrs = Math.round(mins / 60);
+        if (hrs < 24) return `${hrs}h`;
+        const days = Math.round(hrs / 24);
+        return days < 30 ? `${days}d` : `${Math.round(days / 30)}mo`;
+      }
+
+      function updateStreak(
+        state,
+        today = istDateString(0),
+        yesterday = istDateString(-1),
+      ) {
+        if (state.lastReviewedDate === today) return state.streak || 1;
+        if (state.lastReviewedDate === yesterday)
+          return (state.streak || 0) + 1;
+        return 1;
+      }
+
+      // Core selector: overdue FSRS cards first, else weakness-weighted unseen card (15% random wildcard)
+      function pickNextProblem(
+        problems,
+        state,
+        now = new Date(),
+        allowNewWhenClear = false,
+        rng = Math.random,
+      ) {
+        const dueList = problems
+          .filter(
+            (p) => state.cards[p.id] && new Date(state.cards[p.id].due) <= now,
+          )
+          .sort(
+            (a, b) =>
+              new Date(state.cards[a.id].due) - new Date(state.cards[b.id].due),
+          );
+
+        if (dueList.length)
+          return {
+            problem: dueList[0],
+            mode: "DUE REVIEW",
+            dueCount: dueList.length,
+          };
+
+        const unseen = problems.filter((p) => !state.cards[p.id]);
+        if (!unseen.length)
+          return { problem: null, mode: "CLEAR", dueCount: 0 };
+
+        // If user already reviewed today and has 0 due, only deal a new card if they haven't started or clicked "Drill 1 new"
+        if (state.lastReviewedDate === istDateString(0) && !allowNewWhenClear) {
+          return { problem: null, mode: "CLEAR", dueCount: 0 };
+        }
+
+        if (rng() < 0.15) {
+          const pick = unseen[Math.floor(rng() * unseen.length)];
+          return { problem: pick, mode: "NEW · WILDCARD", dueCount: 0 };
+        }
+
+        const score = (pattern) => {
+          const s = state.patternStats?.[pattern] || { hits: 0, attempts: 0 };
+          return (s.hits + 1) / (s.attempts + 2);
+        };
+        unseen.sort((a, b) => score(a.pattern) - score(b.pattern));
+        return {
+          problem: unseen[0],
+          mode: "NEW · WEAKNESS TARGET",
+          dueCount: 0,
+        };
+      }
+
+      // --- State & Persistence ---
+      let problems = DEFAULT_PROBLEMS;
+      let cfg = JSON.parse(localStorage.getItem(CFG_KEY) || "{}");
+      let state = null;
+      let current = null;
+      let schedulingOptions = null;
+
+      function createInitialState() {
+        const nowIso = new Date().toISOString();
+        const cards = {};
+        for (const p of problems) {
+          if (p.covered) {
+            const c = createEmptyCard(new Date());
+            c.due = nowIso;
+            cards[p.id] = c;
+          }
+        }
+        // Calibrated starting priors so Tier 1 blind spots surface first for unseen problems
+        const patternStats = {
+          "1D DP": { hits: 0, attempts: 2 },
+          "Graphs (Topological Sort)": { hits: 0, attempts: 2 },
+          "Graphs (Multi-source BFS)": { hits: 0, attempts: 2 },
+          "Graphs (Dijkstra)": { hits: 0, attempts: 2 },
+          "Heaps (Min-Heap)": { hits: 0, attempts: 2 },
+          "Heaps / Bucket Sort": { hits: 0, attempts: 2 },
+        };
+        return { lastReviewedDate: "", streak: 0, cards, patternStats };
+      }
+
+      function saveLocal() {
+        localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      }
+
+      function setSyncBadge(text, isErr = false) {
+        const el = $("syncPill");
+        el.textContent = text;
+        el.classList.toggle("pill-err", isErr);
+      }
+
+      async function pullGist() {
+        if (!cfg.gistId || !cfg.gistToken) {
+          setSyncBadge("Local");
+          return;
+        }
+        setSyncBadge("Syncing…");
+        try {
+          const res = await fetch(
+            `https://api.github.com/gists/${cfg.gistId}`,
+            {
+              headers: {
+                Authorization: `Bearer ${cfg.gistToken}`,
+                Accept: "application/vnd.github+json",
+              },
+            },
+          );
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const raw = data.files?.["state.json"]?.content;
+          if (raw) {
+            const remote = JSON.parse(raw);
+            // If Gist is still the empty starter {}, seed it once with calibrated state
+            if (!remote.cards || Object.keys(remote.cards).length === 0) {
+              state = state || createInitialState();
+              saveLocal();
+              await pushGist();
+            } else {
+              state = { patternStats: {}, ...remote };
+              saveLocal();
+              setSyncBadge("Synced");
+            }
+          }
+        } catch (err) {
+          setSyncBadge(`Sync err: ${err.message}`, true);
+        }
+      }
+
+      async function pushGist() {
+        if (!cfg.gistId || !cfg.gistToken) return;
+        setSyncBadge("Saving…");
+        try {
+          const res = await fetch(
+            `https://api.github.com/gists/${cfg.gistId}`,
+            {
+              method: "PATCH",
+              headers: {
+                Authorization: `Bearer ${cfg.gistToken}`,
+                Accept: "application/vnd.github+json",
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                files: {
+                  "state.json": { content: JSON.stringify(state, null, 2) },
+                },
+              }),
+            },
+          );
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          setSyncBadge("Synced");
+        } catch (err) {
+          setSyncBadge(`Save err: ${err.message}`, true);
+        }
+      }
+
+      // --- Rendering ---
+      function renderRadar() {
+        const strip = $("radarStrip");
+        strip.innerHTML = "";
+        const entries = Object.entries(state.patternStats || {})
+          .filter(([, v]) => v.attempts > 0)
+          .map(([k, v]) => ({
+            k,
+            pct: Math.round((v.hits / v.attempts) * 100),
+            n: v.attempts,
+          }))
+          .sort((a, b) => a.pct - b.pct)
+          .slice(0, 6);
+
+        for (const item of entries) {
+          const chip = document.createElement("span");
+          chip.className = `radar-chip ${item.pct < 60 ? "radar-weak" : ""}`;
+          chip.textContent = `${item.k}: ${item.pct}% (${item.n})`;
+          strip.appendChild(chip);
+        }
+      }
+
+      function render(allowNewWhenClear = false) {
+        const now = new Date();
+        const { problem, mode, dueCount } = pickNextProblem(
+          problems,
+          state,
+          now,
+          allowNewWhenClear,
+        );
+        current = problem;
+
+        $("streakPill").textContent = `${state.streak || 0}d`;
+        $("duePill").textContent = `${dueCount} due`;
+        renderRadar();
+
+        if (!problem) {
+          $("drillView").classList.add("hidden");
+          $("doneView").classList.remove("hidden");
+          $("queueTag").textContent = "DONE";
+          $("cardCounter").textContent =
+            `${Object.keys(state.cards).length}/${problems.length} seen`;
+          const unseenLeft = problems.filter((p) => !state.cards[p.id]).length;
+          $("doneSub").textContent = unseenLeft
+            ? `Streak locked for today. ${unseenLeft} unseen problems remain in the bank.`
+            : "All problems seen and no reviews due right now.";
+          $("drillAheadBtn").classList.toggle("hidden", unseenLeft === 0);
+          return;
+        }
+
+        $("doneView").classList.add("hidden");
+        $("drillView").classList.remove("hidden");
+        $("revealBlock").classList.add("hidden");
+        $("aiBox").classList.add("hidden");
+        $("aiText").textContent = "";
+
+        $("queueTag").textContent = mode;
+        $("cardCounter").textContent =
+          `${Object.keys(state.cards).length}/${problems.length} seen`;
+        $("problemTitle").textContent = problem.title;
+        $("problemPrompt").textContent = problem.prompt;
+        $("guessInput").value = "";
+        $("guessInput").disabled = false;
+        $("revealBtn").disabled = false;
+        $("guessInput").focus();
+      }
+
+      let aiReqId = 0;
+
+      function revealAnswer() {
+        if (!current) return;
+        const now = new Date();
+        const card = hydrateCard(state.cards[current.id]);
+        schedulingOptions = scheduler.repeat(card, now);
+
+        $("verdictPattern").textContent = current.pattern;
+        $("verdictComplexity").textContent = current.complexity;
+        $("verdictTrap").textContent = current.trap;
+        $("verdictCpp").textContent = current.cpp;
+
+        $("int1").textContent = formatInterval(
+          schedulingOptions[Rating.Again].card.due,
+          now,
+        );
+        $("int2").textContent = formatInterval(
+          schedulingOptions[Rating.Hard].card.due,
+          now,
+        );
+        $("int3").textContent = formatInterval(
+          schedulingOptions[Rating.Good].card.due,
+          now,
+        );
+        $("int4").textContent = formatInterval(
+          schedulingOptions[Rating.Easy].card.due,
+          now,
+        );
+
+        $("guessInput").disabled = true;
+        $("revealBtn").disabled = true;
+        $("revealBlock").classList.remove("hidden");
+        askGroq();
+      }
+
+      async function logRating(ratingNum) {
+        if (!current || !schedulingOptions) return;
+        aiReqId++; // drop any in-flight Groq reply from this card
+        const nextCard = schedulingOptions[ratingNum].card;
+        state.cards[current.id] = nextCard;
+
+        const pat = current.pattern;
+        state.patternStats = state.patternStats || {};
+        const stat = state.patternStats[pat] || { hits: 0, attempts: 0 };
+        stat.attempts += 1;
+        if (ratingNum >= Rating.Good) stat.hits += 1;
+        state.patternStats[pat] = stat;
+
+        state.streak = updateStreak(state);
+        state.lastReviewedDate = istDateString(0);
+
+        saveLocal();
+        render(false);
+        await pushGist();
+      }
+
+      async function askGroq() {
+        const reqId = ++aiReqId;
+        const prob = current;
+        const guess = $("guessInput").value.trim();
+
+        $("aiBox").classList.remove("hidden");
+        if (!cfg.groqKey) {
+          $("aiText").textContent =
+            "Add a Groq API key in Setup to enable automatic critique.";
+          return;
+        }
+        if (!guess) {
+          $("aiText").textContent = "No guess typed — skipped Groq call.";
+          return;
+        }
+
+        $("aiText").textContent = "Grading…";
+        try {
+          const res = await fetch(
+            "https://api.groq.com/openai/v1/chat/completions",
+            {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${cfg.groqKey}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                model: cfg.groqModel || "llama-3.3-70b-versatile",
+                temperature: 0.2,
+                max_tokens: 180,
+                messages: [
+                  {
+                    role: "system",
+                    content:
+                      "You are a terse C++ DSA interview coach. Reply in 3 short sentences max: (1) Right, partial, or wrong; (2) Exact constraint or counterexample where the user guess breaks; (3) One C++ OA tip.",
+                  },
+                  {
+                    role: "user",
+                    content: `Problem: ${prob.title} — ${prob.prompt}\nOptimal: ${prob.pattern} (${prob.complexity})\nMy guess: ${guess}`,
+                  },
+                ],
+              }),
+            },
+          );
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (reqId !== aiReqId) return;
+          $("aiText").textContent =
+            data.choices?.[0]?.message?.content?.trim() || "Empty response.";
+        } catch (err) {
+          if (reqId !== aiReqId) return;
+          $("aiText").textContent =
+            `Groq failed (${err.message}). Check key/model in Setup.`;
+        }
+      }
+
+      // --- Wire events ---
+      $("settingsBtn").onclick = () => {
+        $("gistId").value = cfg.gistId || "";
+        $("gistToken").value = cfg.gistToken || "";
+        $("groqKey").value = cfg.groqKey || "";
+        $("groqModel").value = cfg.groqModel || "llama-3.3-70b-versatile";
+        $("settingsPanel").classList.toggle("hidden");
+      };
+      $("closeSettingsBtn").onclick = () =>
+        $("settingsPanel").classList.add("hidden");
+      $("saveSettingsBtn").onclick = async () => {
+        cfg = {
+          gistId: $("gistId").value.trim(),
+          gistToken: $("gistToken").value.trim(),
+          groqKey: $("groqKey").value.trim(),
+          groqModel: $("groqModel").value.trim() || "llama-3.3-70b-versatile",
+        };
+        localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+        $("settingsPanel").classList.add("hidden");
+        await pullGist();
+        render(false);
+      };
+
+      $("revealBtn").onclick = revealAnswer;
+      $("drillAheadBtn").onclick = () => render(true);
+      document.querySelectorAll(".rate-btn").forEach((btn) => {
+        btn.onclick = () => logRating(Number(btn.dataset.rating));
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (
+          (e.ctrlKey || e.metaKey) &&
+          e.key === "Enter" &&
+          !$("revealBtn").disabled
+        ) {
+          revealAnswer();
+        } else if (
+          !$("revealBlock").classList.contains("hidden") &&
+          !e.target.matches("input,textarea")
+        ) {
+          if (["1", "2", "3", "4"].includes(e.key)) logRating(Number(e.key));
+        }
+      });
+
+      // --- Self-check (core scheduling & Actions contract) ---
+      function runSelfCheck() {
+        console.assert(
+          /^\d{4}-\d{2}-\d{2}$/.test(istDateString()),
+          "IST date format must match YYYY-MM-DD",
+        );
+        console.assert(
+          updateStreak(
+            { lastReviewedDate: "2026-12-21", streak: 3 },
+            "2026-12-22",
+            "2026-12-21",
+          ) === 4,
+          "Streak should increment",
+        );
+        console.assert(
+          updateStreak(
+            { lastReviewedDate: "2026-12-19", streak: 3 },
+            "2026-12-22",
+            "2026-12-21",
+          ) === 1,
+          "Streak should reset after gap",
+        );
+        const mockState = {
+          lastReviewedDate: "",
+          streak: 0,
+          cards: {},
+          patternStats: {
+            A: { hits: 0, attempts: 3 },
+            B: { hits: 3, attempts: 3 },
+          },
+        };
+        const picked = pickNextProblem(
+          [
+            { id: "1", pattern: "B" },
+            { id: "2", pattern: "A" },
+          ],
+          mockState,
+          new Date(),
+          true,
+          () => 0.9,
+        );
+        console.assert(
+          picked.problem.id === "2",
+          "Weakness selector should pick lowest accuracy pattern",
+        );
+      }
+
+      // --- Boot ---
+      async function boot() {
+        runSelfCheck();
+        try {
+          const res = await fetch("./problems.json", { cache: "no-store" });
+          if (res.ok) problems = await res.json();
+        } catch {
+          /* fallback to built-in DEFAULT_PROBLEMS */
+        }
+
+        const saved = localStorage.getItem(STATE_KEY);
+        state = saved ? JSON.parse(saved) : createInitialState();
+        saveLocal();
+        render(false);
+        await pullGist();
+        render(false);
+      }
+
+      boot();
+    </script>
+  </body>
+</html>
