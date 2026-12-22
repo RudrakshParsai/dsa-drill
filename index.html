@@ -20,6 +20,16 @@
       rel="stylesheet"
     />
     <style>
+      .field input, .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background: #FFF;
+      color: var(--ink);
+    }
       :root {
         --desk: #e8edf3;
         --paper: #fcfdfe;
@@ -672,7 +682,14 @@
         </div>
         <div class="field">
           <label for="groqModel">Groq Model</label>
-          <input id="groqModel" type="text" value="llama-3.3-70b-versatile" />
+          <div class="field">
+        <label for="groqModel">Groq Model</label>
+        <select id="groqModel">
+          <option value="openai/gpt-oss-20b">GPT OSS 20B (fastest · 1000 t/s)</option>
+          <option value="openai/gpt-oss-120b">GPT OSS 120B (strongest reasoning)</option>
+          <option value="qwen/qwen3.8-27b">Qwen 3.8 27B (preview)</option>
+        </select>
+      </div>
         </div>
         <div class="actions-row">
           <button id="saveSettingsBtn" class="btn-primary" type="button">
@@ -851,7 +868,7 @@
                 "Content-Type": "application/json",
               },
               body: JSON.stringify({
-                model: cfg.groqModel || "llama-3.3-70b-versatile",
+                model: cfg.groqModel || "openai/gpt-oss-20b",
                 temperature: 0.1,
                 max_tokens: 320,
                 messages: [
@@ -1286,7 +1303,7 @@
                 "Content-Type": "application/json",
               },
               body: JSON.stringify({
-                model: cfg.groqModel || "llama-3.3-70b-versatile",
+                model: cfg.groqModel || "openai/gpt-oss-20b",
                 temperature: 0.2,
                 max_tokens: 180,
                 messages: [
@@ -1320,7 +1337,7 @@
         $("gistId").value = cfg.gistId || "";
         $("gistToken").value = cfg.gistToken || "";
         $("groqKey").value = cfg.groqKey || "";
-        $("groqModel").value = cfg.groqModel || "llama-3.3-70b-versatile";
+        $("groqModel").value = cfg.groqModel || "openai/gpt-oss-20b";
         $("settingsPanel").classList.toggle("hidden");
       };
       $("closeSettingsBtn").onclick = () =>
@@ -1330,7 +1347,7 @@
           gistId: $("gistId").value.trim(),
           gistToken: $("gistToken").value.trim(),
           groqKey: $("groqKey").value.trim(),
-          groqModel: $("groqModel").value.trim() || "llama-3.3-70b-versatile",
+          groqModel: $("groqModel").value.trim() || "openai/gpt-oss-20b",
         };
         localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
         $("settingsPanel").classList.add("hidden");
