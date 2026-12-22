@@ -1,0 +1,58 @@
+name: DSA Streak Nudge
+
+on:
+  schedule:
+    # GitHub Actions cron runs in UTC (IST = UTC + 5:30)
+    - cron: "30 13 * * *" # 7:00 PM IST
+    - cron: "30 15 * * *" # 9:00 PM IST
+    - cron: "30 17 * * *" # 11:00 PM IST
+  workflow_dispatch: # Manual trigger to test Gist + ntfy wiring
+
+jobs:
+  nudge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Gist and ping ntfy
+        env:
+          GIST_ID: ${{ secrets.GIST_ID }}
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PWA_URL: ${{ secrets.PWA_URL }}
+        run: |
+          set -euo pipefail
+
+          STATE=$(curl -fsSL \
+            -H "Authorization: Bearer $GIST_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/gists/$GIST_ID" \
+            | jq -er '.files["state.json"].content')
+
+          TODAY=$(TZ=Asia/Kolkata date +%F)
+          NOW_UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          HOUR_IST=$(TZ=Asia/Kolkata date +%H)
+
+          LAST=$(jq -r '.lastReviewedDate // ""' <<< "$STATE")
+          if [[ "$LAST" == "$TODAY" ]]; then
+            echo "Reviewed today ($TODAY). Exiting."
+            exit 0
+          fi
+
+          STREAK=$(jq -r '.streak // 0' <<< "$STATE")
+          DUE=$(jq -r --arg now "$NOW_UTC" \
+            '[(.cards // {})[] | select((.due // "") <= $now)] | length' <<< "$STATE")
+
+          # Escalate to urgent on the 11 PM IST shot
+          PRIO="high"
+          TAGS="fire"
+          if (( 10#$HOUR_IST >= 22 )); then
+            PRIO="urgent"
+            TAGS="rotating_light"
+          fi
+
+          curl -fsSL \
+            -H "Title: ${STREAK}-day streak at risk" \
+            -H "Priority: $PRIO" \
+            -H "Tags: $TAGS" \
+            -H "Click: $PWA_URL" \
+            -d "${DUE} due today. Tap to run a quick drill." \
+            "https://ntfy.sh/$NTFY_TOPIC"
