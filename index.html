@@ -33,6 +33,7 @@
         --trap-soft: #ffe4e6;
         --amber: #b45309;
         --pine: #047857;
+        --pine-mid: #34d399;
         --pine-soft: #d1fae5;
         --font-display: "Space Grotesk", system-ui, sans-serif;
         --font-body: "IBM Plex Sans", system-ui, sans-serif;
@@ -57,7 +58,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 16px 14px 40px;
+        padding: 16px 14px 44px;
       }
 
       .shell {
@@ -80,15 +81,12 @@
         font-weight: 700;
         font-size: 1.05rem;
         letter-spacing: -0.02em;
-        display: flex;
-        align-items: center;
-        gap: 8px;
       }
 
       .metrics {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 7px;
         font-family: var(--font-mono);
         font-size: 0.78rem;
       }
@@ -154,10 +152,10 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 12px 20px;
+        padding: 11px 20px;
         border-bottom: 1px solid var(--paper-muted);
         font-family: var(--font-mono);
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         color: var(--ink-soft);
         text-transform: uppercase;
         letter-spacing: 0.04em;
@@ -179,7 +177,8 @@
       .problem-prompt {
         margin: 0 0 18px;
         color: var(--ink);
-        font-size: 0.98rem;
+        font-size: 0.94rem;
+        white-space: pre-wrap;
       }
 
       .guess-label {
@@ -244,10 +243,6 @@
       .btn-secondary:hover {
         border-color: var(--cobalt);
         color: var(--cobalt);
-      }
-      .btn-secondary:disabled {
-        opacity: 0.55;
-        cursor: not-allowed;
       }
 
       /* Signature Verdict Stamp */
@@ -402,7 +397,7 @@
         color: var(--cobalt);
       }
 
-      /* Weakness Strip (below card) */
+      /* Weakness Strip */
       .radar {
         margin-top: 14px;
         display: flex;
@@ -422,6 +417,162 @@
         border-color: #fda4af;
         color: var(--trap);
         background: #fff1f2;
+      }
+
+      /* Streak Punch-Card Calendar */
+      .cal-card {
+        margin-top: 16px;
+        background: var(--paper);
+        border: 1px solid var(--rule);
+        border-radius: 10px;
+        padding: 16px 18px 18px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      }
+
+      .cal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .cal-title-wrap {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .cal-month {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.02rem;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+
+      .cal-meta {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        color: var(--ink-soft);
+      }
+
+      .cal-nav {
+        display: flex;
+        gap: 6px;
+      }
+
+      .cal-nav button {
+        width: 30px;
+        height: 28px;
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        background: var(--paper-muted);
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+      .cal-nav button:hover {
+        border-color: var(--cobalt);
+        color: var(--cobalt);
+      }
+
+      .cal-weekdays,
+      .cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+      }
+
+      .cal-weekdays {
+        margin-bottom: 6px;
+        text-align: center;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--ink-soft);
+        text-transform: uppercase;
+      }
+
+      .cal-cell {
+        aspect-ratio: 1.15 / 1;
+        border-radius: 7px;
+        border: 1px solid var(--paper-muted);
+        background: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+        user-select: none;
+      }
+
+      .cal-cell.empty {
+        background: transparent;
+        border-color: transparent;
+      }
+
+      .cal-cell.future {
+        opacity: 0.45;
+      }
+
+      .cal-cell.lvl-1 {
+        background: var(--pine-soft);
+        border-color: #a7f3d0;
+        color: var(--pine);
+        font-weight: 600;
+      }
+
+      .cal-cell.lvl-2 {
+        background: #6ee7b7;
+        border-color: #10b981;
+        color: #064e3b;
+        font-weight: 600;
+      }
+
+      .cal-cell.lvl-3 {
+        background: var(--pine);
+        border-color: #065f46;
+        color: #ffffff;
+        font-weight: 600;
+      }
+
+      .cal-cell.today {
+        box-shadow: inset 0 0 0 2px var(--cobalt);
+      }
+
+      .cal-count {
+        font-size: 0.62rem;
+        line-height: 1;
+        margin-top: 2px;
+        opacity: 0.85;
+      }
+
+      .cal-legend {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--ink-soft);
+      }
+
+      .cal-swatches {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .swatch {
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+        display: inline-block;
+        border: 1px solid var(--rule);
       }
 
       /* Settings panel */
@@ -511,9 +662,7 @@
           />
         </div>
         <div class="field">
-          <label for="groqKey"
-            >Groq API Key (optional, on-demand critique)</label
-          >
+          <label for="groqKey">Groq API Key (auto-grades every answer)</label>
           <input
             id="groqKey"
             type="password"
@@ -540,6 +689,7 @@
           <span id="queueTag">Loading…</span>
           <span id="cardCounter"></span>
         </div>
+
         <div id="drillView" class="card-body">
           <h1 id="problemTitle" class="problem-title"></h1>
           <p id="problemPrompt" class="problem-prompt"></p>
@@ -550,7 +700,7 @@
           <textarea
             id="guessInput"
             class="guess-input"
-            placeholder="e.g. 1D DP, O(n) time / O(1) space"
+            placeholder="e.g. Monotonic Stack, O(n) time / O(n) space"
           ></textarea>
 
           <div class="actions-row">
@@ -602,7 +752,7 @@
         </div>
 
         <div id="doneView" class="done-box hidden">
-          <h2>Queue clear for today</h2>
+          <h2 id="doneTitle">Queue clear for today</h2>
           <p id="doneSub"></p>
           <button
             id="drillAheadBtn"
@@ -620,6 +770,48 @@
         class="radar"
         aria-label="Pattern accuracy"
       ></section>
+
+      <section class="cal-card" aria-label="Streak calendar">
+        <div class="cal-head">
+          <div class="cal-title-wrap">
+            <h2 id="calMonthLabel" class="cal-month"></h2>
+            <span id="calMeta" class="cal-meta"></span>
+          </div>
+          <div class="cal-nav">
+            <button id="calPrevBtn" type="button" aria-label="Previous month">
+              &lsaquo;
+            </button>
+            <button id="calNextBtn" type="button" aria-label="Next month">
+              &rsaquo;
+            </button>
+          </div>
+        </div>
+        <div class="cal-weekdays" aria-hidden="true">
+          <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span
+          ><span>S</span><span>S</span>
+        </div>
+        <div id="calGrid" class="cal-grid"></div>
+        <div class="cal-legend">
+          <span id="calTodayHint">Cobalt frame = today (IST)</span>
+          <div class="cal-swatches" aria-label="Review intensity scale">
+            <span>0</span>
+            <span class="swatch" style="background: #f8fafc"></span>
+            <span
+              class="swatch"
+              style="background: #d1fae5; border-color: #a7f3d0"
+            ></span>
+            <span
+              class="swatch"
+              style="background: #6ee7b7; border-color: #10b981"
+            ></span>
+            <span
+              class="swatch"
+              style="background: #047857; border-color: #065f46"
+            ></span>
+            <span>6+</span>
+          </div>
+        </div>
+      </section>
     </main>
 
     <script type="module">
@@ -633,254 +825,84 @@
       const CFG_KEY = "dsa_drill_cfg_v1";
       const STATE_KEY = "dsa_drill_state_v1";
 
-      // Built-in starter bank (overridden automatically if ./problems.json exists in the repo)
-      // Pre-seeded covered:true cards start due today for quick re-calibration.
-      const DEFAULT_PROBLEMS = [
-        {
-          id: "max-subarray",
-          title: "Maximum Subarray",
-          prompt:
-            "Given an integer array (positives and negatives), return the largest sum of any contiguous subarray.",
-          pattern: "1D DP (Kadane)",
-          complexity: "O(n) / O(1)",
-          trap: "Sliding Window breaks because negative numbers make shrinking non-monotonic.",
-          cpp: "Initialize best = nums[0], not 0—all-negative arrays will fail otherwise.",
-          covered: true,
-        },
-        {
-          id: "house-robber",
-          title: "House Robber",
-          prompt:
-            "Given non-negative values in a line, pick a subset with maximum sum without picking two adjacent elements.",
-          pattern: "1D DP",
-          complexity: "O(n) / O(1)",
-          trap: "Greedy alternating sums miss cases where skipping two houses unlocks a larger total.",
-          cpp: "Only track prev2 and prev1 instead of allocating a full vector<int> dp.",
-          covered: true,
-        },
-        {
-          id: "coin-change",
-          title: "Coin Change",
-          prompt:
-            "Given coin denominations and a target amount, return the fewest coins needed to make the amount (or -1).",
-          pattern: "1D DP (Unbounded Knapsack)",
-          complexity: "O(n·amount) / O(amount)",
-          trap: "Greedy largest-coin-first fails on non-canonical sets like [1, 3, 4] for amount 6.",
-          cpp: "Initialize dp with amount + 1 instead of INT_MAX to avoid +1 overflow.",
-          covered: true,
-        },
-        {
-          id: "climbing-stairs",
-          title: "Climbing Stairs",
-          prompt:
-            "You can climb 1 or 2 steps at a time. Count distinct ways to reach step n.",
-          pattern: "1D DP",
-          complexity: "O(n) / O(1)",
-          trap: "Naive recursion recalculates overlapping subproblems in O(2^n).",
-          cpp: "Use long long if constraints allow n > 45.",
-          covered: true,
-        },
-        {
-          id: "course-schedule",
-          title: "Course Schedule",
-          prompt:
-            "Given n courses and prerequisite pairs [a, b], determine whether all courses can be finished.",
-          pattern: "Graphs (Topological Sort)",
-          complexity: "O(V + E) / O(V + E)",
-          trap: "Plain visited DFS misses cycles in directed graphs; you need 3 states or Kahn's in-degree queue.",
-          cpp: "Kahn's BFS with vector<int> indeg(n, 0) avoids recursion stack overflow on deep graphs.",
-          covered: true,
-        },
-        {
-          id: "word-search",
-          title: "Word Search",
-          prompt:
-            "Given an m×n character grid and a string, return true if the word exists via adjacent cells without reusing a cell.",
-          pattern: "DFS + Backtracking",
-          complexity: "O(m·n·3^L) / O(L)",
-          trap: "DP fails because valid paths depend on which exact cells are currently visited.",
-          cpp: "Mark grid[r][c] = '#' in place and restore on backtrack—zero extra visited array.",
-          covered: true,
-        },
-        {
-          id: "number-of-islands",
-          title: "Number of Islands",
-          prompt:
-            "Given a 2D grid of '1's (land) and '0's (water), count the number of connected islands.",
-          pattern: "Graphs (Grid DFS/BFS)",
-          complexity: "O(m·n) / O(m·n)",
-          trap: "Forgetting to mark cells visited before pushing to BFS queue causes duplicate pushes and TLE.",
-          cpp: "Use const int dr[4]={-1,1,0,0}, dc[4]={0,0,-1,1} for clean 4-way loops.",
-          covered: true,
-        },
-        {
-          id: "merge-intervals",
-          title: "Merge Intervals",
-          prompt:
-            "Given a list of [start, end] intervals, merge all overlapping intervals and return the disjoint result.",
-          pattern: "Intervals (Sort + Sweep)",
-          complexity: "O(n log n) / O(n)",
-          trap: "Merging without sorting by start time first misses transitive overlaps.",
-          cpp: "Compare next[0] <= res.back()[1], then update res.back()[1] = max(res.back()[1], next[1]).",
-          covered: true,
-        },
-        {
-          id: "kth-largest",
-          title: "Kth Largest Element",
-          prompt:
-            "Given an unsorted array and integer k, return the kth largest element without fully sorting if possible.",
-          pattern: "Heaps (Min-Heap of size k)",
-          complexity: "O(n log k) / O(k)",
-          trap: "Using a max-heap of all n elements wastes memory and loses the streaming O(k) advantage.",
-          cpp: "C++ priority_queue is a max-heap by default; use priority_queue<int, vector<int>, greater<int>>.",
-          covered: true,
-        },
-        {
-          id: "rotated-search",
-          title: "Search in Rotated Sorted Array",
-          prompt:
-            "Given a strictly increasing array rotated at an unknown pivot, find target's index in logarithmic time.",
-          pattern: "Binary Search",
-          complexity: "O(log n) / O(1)",
-          trap: "Checking only nums[mid] vs target fails; you must first identify which half is sorted.",
-          cpp: "Use <= in nums[l] <= nums[mid] so 2-element subarrays classify the left half properly.",
-          covered: true,
-        },
-        {
-          id: "linked-list-cycle",
-          title: "Linked List Cycle",
-          prompt:
-            "Given the head of a singly linked list, determine if it contains a cycle using constant extra space.",
-          pattern: "Fast & Slow Pointers",
-          complexity: "O(n) / O(1)",
-          trap: "A hash set works in O(n) space, violating the O(1) space constraint.",
-          cpp: "Loop condition must check while (fast && fast->next) before dereferencing fast->next->next.",
-          covered: true,
-        },
-        {
-          id: "group-anagrams",
-          title: "Group Anagrams",
-          prompt:
-            "Given an array of strings, group all strings that are anagrams of each other.",
-          pattern: "Hash Map",
-          complexity: "O(n·k log k) / O(n·k)",
-          trap: "Pairwise character comparisons degrade to O(n^2·k).",
-          cpp: "unordered_map<string, vector<string>> keyed by sorted copy is fastest to write in an OA.",
-          covered: true,
-        },
-        {
-          id: "product-except-self",
-          title: "Product of Array Except Self",
-          prompt:
-            "Return an array where output[i] is the product of all elements except nums[i], without using division.",
-          pattern: "Prefix / Suffix Product",
-          complexity: "O(n) / O(1) extra",
-          trap: "Multiplying everything and dividing by nums[i] crashes on zeros and breaks the rule.",
-          cpp: "Build prefix products in res[], then sweep right-to-left multiplying by a running suffix int.",
-          covered: true,
-        },
-        {
-          id: "longest-consecutive",
-          title: "Longest Consecutive Sequence",
-          prompt:
-            "Given an unsorted integer array, return the length of the longest consecutive elements sequence in O(n) time.",
-          pattern: "Hash Set",
-          complexity: "O(n) / O(n)",
-          trap: "Sorting gives O(n log n); inner while-loop is only O(n) total if you start strictly when (x - 1) is absent.",
-          cpp: "Iterate over the unordered_set (not the raw vector) to avoid re-scanning duplicates.",
-          covered: true,
-        },
-        // Fresh backlog & Tier 1 blind-spot targets
-        {
-          id: "subarray-sum-k",
-          title: "Subarray Sum Equals K",
-          prompt:
-            "Given an integer array (with negatives) and k, count total contiguous subarrays whose sum equals k.",
-          pattern: "Prefix Sums + Hash Map",
-          complexity: "O(n) / O(n)",
-          trap: "Sliding Window fails when negatives exist because expanding/shrinking isn't monotonic.",
-          cpp: "Seed mp[0] = 1 before looping and use long long for the running prefix sum.",
-        },
-        {
-          id: "rotting-oranges",
-          title: "Rotting Oranges",
-          prompt:
-            "In a grid of fresh/rotten oranges, rotten ones spread 4-directionally each minute. Return minutes until none are fresh, or -1.",
-          pattern: "Graphs (Multi-source BFS)",
-          complexity: "O(m·n) / O(m·n)",
-          trap: "DFS doesn't track simultaneous wave propagation; single-source BFS repeats work.",
-          cpp: "Push all initial rotten cells into the queue at t=0 and decrement a fresh counter on infect.",
-        },
-        {
-          id: "top-k-frequent",
-          title: "Top K Frequent Elements",
-          prompt:
-            "Given an integer array and k, return the k most frequent elements in better than O(n log n) time.",
-          pattern: "Heaps / Bucket Sort",
-          complexity: "O(n log k) or O(n)",
-          trap: "Sorting the frequency map directly is O(n log n).",
-          cpp: "With min-heap, store pair<int,int>{freq, val} so the default pair comparator orders by frequency.",
-        },
-        {
-          id: "lis",
-          title: "Longest Increasing Subsequence",
-          prompt:
-            "Given an integer array, return the length of the longest strictly increasing subsequence.",
-          pattern: "1D DP / Patience Binary Search",
-          complexity: "O(n log n) / O(n)",
-          trap: "Greedy picking the next larger element misses longer subsequences starting later.",
-          cpp: "Use lower_bound on a tails vector for strictly increasing; upper_bound for non-decreasing.",
-        },
-        {
-          id: "decode-ways",
-          title: "Decode Ways",
-          prompt:
-            "Digits '1'-'26' map to 'A'-'Z'. Given a digit string, count total ways to decode it.",
-          pattern: "1D DP",
-          complexity: "O(n) / O(1)",
-          trap: "Greedy grouping misses overlapping 1-digit and 2-digit splits; '0' cannot stand alone.",
-          cpp: "Handle s[i] == '0' explicitly before adding dp[i-1], and check two-digit range 10..26.",
-        },
-        {
-          id: "merge-k-lists",
-          title: "Merge k Sorted Lists",
-          prompt:
-            "Given k sorted linked lists, merge them into one sorted linked list.",
-          pattern: "Heaps (Min-Heap)",
-          complexity: "O(N log k) / O(k)",
-          trap: "Merging lists one-by-one into a growing list degrades to O(N·k).",
-          cpp: "Pass a custom lambda comparator to priority_queue<ListNode*, vector<ListNode*>, decltype(cmp)>.",
-        },
-        {
-          id: "network-delay",
-          title: "Network Delay Time",
-          prompt:
-            "Given a weighted directed graph with positive weights and source node k, return time for all nodes to receive the signal.",
-          pattern: "Graphs (Dijkstra)",
-          complexity: "O((V + E) log V)",
-          trap: "Plain BFS ignores edge weights and finds fewest hops, not shortest time.",
-          cpp: "Skip stale heap entries with if (d > dist[u]) continue; to prevent TLE.",
-        },
-        {
-          id: "word-break",
-          title: "Word Break",
-          prompt:
-            "Given string s and a dictionary of words, return true if s can be segmented into a sequence of dictionary words.",
-          pattern: "1D DP",
-          complexity: "O(n^2·L) / O(n)",
-          trap: "Greedy longest-match fails on cases like 'aaaaaaa' with dict ['aaa', 'aaaa'].",
-          cpp: "Put dictionary words in unordered_set<string> and break the inner loop as soon as dp[i] becomes true.",
-        },
-      ];
+      const PROMPT_CACHE_KEY = "dsa_drill_prompts_v1";
+      const promptCache = JSON.parse(
+        localStorage.getItem(PROMPT_CACHE_KEY) || "{}",
+      );
+      let promptReqId = 0;
 
-      // --- Helpers ---
+      async function loadFullPrompt(prob) {
+        const reqId = ++promptReqId;
+        if (promptCache[prob.id]) {
+          $("problemPrompt").textContent = promptCache[prob.id];
+          return;
+        }
+        if (!cfg.groqKey) return;
+
+        $("problemPrompt").textContent =
+          `${prob.prompt}\n\nLoading examples & constraints…`;
+        try {
+          const res = await fetch(
+            "https://api.groq.com/openai/v1/chat/completions",
+            {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${cfg.groqKey}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                model: cfg.groqModel || "llama-3.3-70b-versatile",
+                temperature: 0.1,
+                max_tokens: 320,
+                messages: [
+                  {
+                    role: "system",
+                    content:
+                      "Write a clean OA-style DSA problem statement in plain text (no markdown, no backticks, no hints, no algorithm/pattern names). Structure:\n<2-3 sentence problem description>\n\nExample 1:\nInput: ...\nOutput: ...\n\nExample 2:\nInput: ...\nOutput: ...\n\nConstraints:\n- ...",
+                  },
+                  {
+                    role: "user",
+                    content: `Title: ${prob.title}\nSummary: ${prob.prompt}`,
+                  },
+                ],
+              }),
+            },
+          );
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const full = data.choices?.[0]?.message?.content?.trim();
+          if (!full || reqId !== promptReqId) return;
+          promptCache[prob.id] = full;
+          localStorage.setItem(PROMPT_CACHE_KEY, JSON.stringify(promptCache));
+          $("problemPrompt").textContent = full;
+        } catch {
+          if (reqId === promptReqId)
+            $("problemPrompt").textContent = prob.prompt;
+        }
+      }
+
       const $ = (id) => document.getElementById(id);
 
+      // --- Date & Streak Helpers (IST) ---
       function istDateString(offsetDays = 0) {
         const d = new Date(Date.now() + offsetDays * 86400000);
         return new Intl.DateTimeFormat("en-CA", {
           timeZone: "Asia/Kolkata",
         }).format(d);
+      }
+
+      function isoKey(year, monthIdx, day) {
+        return `${year}-${String(monthIdx + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+      }
+
+      function updateStreak(
+        st,
+        today = istDateString(0),
+        yesterday = istDateString(-1),
+      ) {
+        if (st.lastReviewedDate === today) return st.streak || 1;
+        if (st.lastReviewedDate === yesterday) return (st.streak || 0) + 1;
+        return 1;
       }
 
       function hydrateCard(raw) {
@@ -901,32 +923,19 @@
         return days < 30 ? `${days}d` : `${Math.round(days / 30)}mo`;
       }
 
-      function updateStreak(
-        state,
-        today = istDateString(0),
-        yesterday = istDateString(-1),
-      ) {
-        if (state.lastReviewedDate === today) return state.streak || 1;
-        if (state.lastReviewedDate === yesterday)
-          return (state.streak || 0) + 1;
-        return 1;
-      }
-
-      // Core selector: overdue FSRS cards first, else weakness-weighted unseen card (15% random wildcard)
+      // Overdue FSRS cards first; else lowest-accuracy unseen pattern (15% random wildcard)
       function pickNextProblem(
-        problems,
-        state,
+        list,
+        st,
         now = new Date(),
         allowNewWhenClear = false,
         rng = Math.random,
       ) {
-        const dueList = problems
-          .filter(
-            (p) => state.cards[p.id] && new Date(state.cards[p.id].due) <= now,
-          )
+        const dueList = list
+          .filter((p) => st.cards[p.id] && new Date(st.cards[p.id].due) <= now)
           .sort(
             (a, b) =>
-              new Date(state.cards[a.id].due) - new Date(state.cards[b.id].due),
+              new Date(st.cards[a.id].due) - new Date(st.cards[b.id].due),
           );
 
         if (dueList.length)
@@ -936,22 +945,24 @@
             dueCount: dueList.length,
           };
 
-        const unseen = problems.filter((p) => !state.cards[p.id]);
+        const unseen = list.filter((p) => !st.cards[p.id]);
         if (!unseen.length)
           return { problem: null, mode: "CLEAR", dueCount: 0 };
 
-        // If user already reviewed today and has 0 due, only deal a new card if they haven't started or clicked "Drill 1 new"
-        if (state.lastReviewedDate === istDateString(0) && !allowNewWhenClear) {
+        if (st.lastReviewedDate === istDateString(0) && !allowNewWhenClear) {
           return { problem: null, mode: "CLEAR", dueCount: 0 };
         }
 
         if (rng() < 0.15) {
-          const pick = unseen[Math.floor(rng() * unseen.length)];
-          return { problem: pick, mode: "NEW · WILDCARD", dueCount: 0 };
+          return {
+            problem: unseen[Math.floor(rng() * unseen.length)],
+            mode: "NEW · WILDCARD",
+            dueCount: 0,
+          };
         }
 
         const score = (pattern) => {
-          const s = state.patternStats?.[pattern] || { hits: 0, attempts: 0 };
+          const s = st.patternStats?.[pattern] || { hits: 0, attempts: 0 };
           return (s.hits + 1) / (s.attempts + 2);
         };
         unseen.sort((a, b) => score(a.pattern) - score(b.pattern));
@@ -963,32 +974,36 @@
       }
 
       // --- State & Persistence ---
-      let problems = DEFAULT_PROBLEMS;
+      let problems = [];
       let cfg = JSON.parse(localStorage.getItem(CFG_KEY) || "{}");
       let state = null;
       let current = null;
       let schedulingOptions = null;
+      let aiReqId = 0;
+
+      // Calendar cursor initialized to current IST year/month
+      const [initY, initM] = istDateString(0).split("-").map(Number);
+      let calYear = initY;
+      let calMonth = initM - 1;
 
       function createInitialState() {
-        const nowIso = new Date().toISOString();
-        const cards = {};
-        for (const p of problems) {
-          if (p.covered) {
-            const c = createEmptyCard(new Date());
-            c.due = nowIso;
-            cards[p.id] = c;
-          }
-        }
-        // Calibrated starting priors so Tier 1 blind spots surface first for unseen problems
-        const patternStats = {
-          "1D DP": { hits: 0, attempts: 2 },
-          "Graphs (Topological Sort)": { hits: 0, attempts: 2 },
-          "Graphs (Multi-source BFS)": { hits: 0, attempts: 2 },
-          "Graphs (Dijkstra)": { hits: 0, attempts: 2 },
-          "Heaps (Min-Heap)": { hits: 0, attempts: 2 },
-          "Heaps / Bucket Sort": { hits: 0, attempts: 2 },
+        return {
+          lastReviewedDate: "",
+          streak: 0,
+          cards: {},
+          patternStats: {},
+          reviewLog: {},
         };
-        return { lastReviewedDate: "", streak: 0, cards, patternStats };
+      }
+
+      function normalizeState(raw) {
+        return {
+          lastReviewedDate: raw?.lastReviewedDate || "",
+          streak: Number(raw?.streak) || 0,
+          cards: raw?.cards || {},
+          patternStats: raw?.patternStats || {},
+          reviewLog: raw?.reviewLog || {},
+        };
       }
 
       function saveLocal() {
@@ -1021,18 +1036,10 @@
           const data = await res.json();
           const raw = data.files?.["state.json"]?.content;
           if (raw) {
-            const remote = JSON.parse(raw);
-            // If Gist is still the empty starter {}, seed it once with calibrated state
-            if (!remote.cards || Object.keys(remote.cards).length === 0) {
-              state = state || createInitialState();
-              saveLocal();
-              await pushGist();
-            } else {
-              state = { patternStats: {}, ...remote };
-              saveLocal();
-              setSyncBadge("Synced");
-            }
+            state = normalizeState(JSON.parse(raw));
+            saveLocal();
           }
+          setSyncBadge("Synced");
         } catch (err) {
           setSyncBadge(`Sync err: ${err.message}`, true);
         }
@@ -1087,7 +1094,73 @@
         }
       }
 
+      function renderCalendar() {
+        const todayIso = istDateString(0);
+        const log = state.reviewLog || {};
+        const monthName = new Intl.DateTimeFormat("en-US", {
+          month: "long",
+          year: "numeric",
+        }).format(new Date(calYear, calMonth, 1));
+        $("calMonthLabel").textContent = monthName;
+
+        const firstWeekday = (new Date(calYear, calMonth, 1).getDay() + 6) % 7; // Mon = 0 .. Sun = 6
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+        let monthDaysHit = 0;
+        let monthReviews = 0;
+        const grid = $("calGrid");
+        grid.innerHTML = "";
+
+        for (let i = 0; i < firstWeekday; i++) {
+          const blank = document.createElement("div");
+          blank.className = "cal-cell empty";
+          grid.appendChild(blank);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const key = isoKey(calYear, calMonth, day);
+          const count = log[key] || 0;
+          if (count > 0) {
+            monthDaysHit++;
+            monthReviews += count;
+          }
+
+          const cell = document.createElement("div");
+          cell.className = "cal-cell";
+          if (count >= 6) cell.classList.add("lvl-3");
+          else if (count >= 3) cell.classList.add("lvl-2");
+          else if (count >= 1) cell.classList.add("lvl-1");
+          if (key === todayIso) cell.classList.add("today");
+          if (key > todayIso) cell.classList.add("future");
+
+          cell.title = count
+            ? `${key}: ${count} review${count > 1 ? "s" : ""}`
+            : `${key}: no reviews`;
+          cell.innerHTML = `<span>${day}</span>${count ? `<span class="cal-count">${count}</span>` : ""}`;
+          grid.appendChild(cell);
+        }
+
+        $("calMeta").textContent =
+          `${monthDaysHit} active d · ${monthReviews} cards`;
+      }
+
       function render(allowNewWhenClear = false) {
+        $("streakPill").textContent = `${state.streak || 0}d`;
+        renderRadar();
+        renderCalendar();
+
+        if (!problems.length) {
+          $("drillView").classList.add("hidden");
+          $("doneView").classList.remove("hidden");
+          $("queueTag").textContent = "MISSING BANK";
+          $("cardCounter").textContent = "0/0";
+          $("doneTitle").textContent = "problems.json not found";
+          $("doneSub").textContent =
+            "Commit problems.json in the same folder as index.html, then reload.";
+          $("drillAheadBtn").classList.add("hidden");
+          return;
+        }
+
         const now = new Date();
         const { problem, mode, dueCount } = pickNextProblem(
           problems,
@@ -1096,10 +1169,7 @@
           allowNewWhenClear,
         );
         current = problem;
-
-        $("streakPill").textContent = `${state.streak || 0}d`;
         $("duePill").textContent = `${dueCount} due`;
-        renderRadar();
 
         if (!problem) {
           $("drillView").classList.add("hidden");
@@ -1108,6 +1178,7 @@
           $("cardCounter").textContent =
             `${Object.keys(state.cards).length}/${problems.length} seen`;
           const unseenLeft = problems.filter((p) => !state.cards[p.id]).length;
+          $("doneTitle").textContent = "Queue clear for today";
           $("doneSub").textContent = unseenLeft
             ? `Streak locked for today. ${unseenLeft} unseen problems remain in the bank.`
             : "All problems seen and no reviews due right now.";
@@ -1126,13 +1197,12 @@
           `${Object.keys(state.cards).length}/${problems.length} seen`;
         $("problemTitle").textContent = problem.title;
         $("problemPrompt").textContent = problem.prompt;
+        loadFullPrompt(problem);
         $("guessInput").value = "";
         $("guessInput").disabled = false;
         $("revealBtn").disabled = false;
         $("guessInput").focus();
       }
-
-      let aiReqId = 0;
 
       function revealAnswer() {
         if (!current) return;
@@ -1170,19 +1240,19 @@
 
       async function logRating(ratingNum) {
         if (!current || !schedulingOptions) return;
-        aiReqId++; // drop any in-flight Groq reply from this card
-        const nextCard = schedulingOptions[ratingNum].card;
-        state.cards[current.id] = nextCard;
+        aiReqId++; // ignore any slow Groq response from the card we just finished
+        state.cards[current.id] = schedulingOptions[ratingNum].card;
 
         const pat = current.pattern;
-        state.patternStats = state.patternStats || {};
         const stat = state.patternStats[pat] || { hits: 0, attempts: 0 };
         stat.attempts += 1;
         if (ratingNum >= Rating.Good) stat.hits += 1;
         state.patternStats[pat] = stat;
 
-        state.streak = updateStreak(state);
-        state.lastReviewedDate = istDateString(0);
+        const today = istDateString(0);
+        state.streak = updateStreak(state, today);
+        state.lastReviewedDate = today;
+        state.reviewLog[today] = (state.reviewLog[today] || 0) + 1;
 
         saveLocal();
         render(false);
@@ -1274,6 +1344,23 @@
         btn.onclick = () => logRating(Number(btn.dataset.rating));
       });
 
+      $("calPrevBtn").onclick = () => {
+        calMonth--;
+        if (calMonth < 0) {
+          calMonth = 11;
+          calYear--;
+        }
+        renderCalendar();
+      };
+      $("calNextBtn").onclick = () => {
+        calMonth++;
+        if (calMonth > 11) {
+          calMonth = 0;
+          calYear++;
+        }
+        renderCalendar();
+      };
+
       document.addEventListener("keydown", (e) => {
         if (
           (e.ctrlKey || e.metaKey) &&
@@ -1289,11 +1376,15 @@
         }
       });
 
-      // --- Self-check (core scheduling & Actions contract) ---
+      // --- Self-check ---
       function runSelfCheck() {
         console.assert(
           /^\d{4}-\d{2}-\d{2}$/.test(istDateString()),
           "IST date format must match YYYY-MM-DD",
+        );
+        console.assert(
+          isoKey(2026, 0, 5) === "2026-01-05",
+          "Calendar ISO key padding",
         );
         console.assert(
           updateStreak(
@@ -1301,7 +1392,7 @@
             "2026-12-22",
             "2026-12-21",
           ) === 4,
-          "Streak should increment",
+          "Streak increment",
         );
         console.assert(
           updateStreak(
@@ -1309,7 +1400,7 @@
             "2026-12-22",
             "2026-12-21",
           ) === 1,
-          "Streak should reset after gap",
+          "Streak reset after gap",
         );
         const mockState = {
           lastReviewedDate: "",
@@ -1332,7 +1423,7 @@
         );
         console.assert(
           picked.problem.id === "2",
-          "Weakness selector should pick lowest accuracy pattern",
+          "Weakness selector picks lowest accuracy pattern",
         );
       }
 
@@ -1343,11 +1434,13 @@
           const res = await fetch("./problems.json", { cache: "no-store" });
           if (res.ok) problems = await res.json();
         } catch {
-          /* fallback to built-in DEFAULT_PROBLEMS */
+          problems = [];
         }
 
         const saved = localStorage.getItem(STATE_KEY);
-        state = saved ? JSON.parse(saved) : createInitialState();
+        state = saved
+          ? normalizeState(JSON.parse(saved))
+          : createInitialState();
         saveLocal();
         render(false);
         await pullGist();

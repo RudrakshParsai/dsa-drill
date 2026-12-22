@@ -1,0 +1,911 @@
+[
+  {
+    "id": "subarray-sum-k",
+    "title": "Subarray Sum Equals K",
+    "prompt": "Given an integer array (with negatives) and k, return the total number of contiguous subarrays whose sum equals k.",
+    "pattern": "Arrays & Prefix Sums",
+    "complexity": "O(n) / O(n)",
+    "trap": "Prefix Sum + Hash Map. Sliding Window breaks because negative numbers destroy monotonicity.",
+    "cpp": "Seed mp[0] = 1 before looping and use long long for the running sum."
+  },
+  {
+    "id": "subarray-div-k",
+    "title": "Subarray Sums Divisible by K",
+    "prompt": "Given an integer array (with negatives) and k, count non-empty contiguous subarrays whose sum is divisible by k.",
+    "pattern": "Arrays & Prefix Sums",
+    "complexity": "O(n) / O(k)",
+    "trap": "Prefix Sum mod k. Two prefixes with the same remainder form a divisible subarray.",
+    "cpp": "In C++, % can return negative values; normalize with ((sum % k) + k) % k."
+  },
+  {
+    "id": "contiguous-array",
+    "title": "Contiguous Array",
+    "prompt": "Given a binary array of 0s and 1s, return the maximum length of a contiguous subarray with an equal number of 0s and 1s.",
+    "pattern": "Arrays & Prefix Sums",
+    "complexity": "O(n) / O(n)",
+    "trap": "Map 0 to -1 and find longest zero-sum subarray. Sliding Window fails because validity isn't monotonic.",
+    "cpp": "Store only the earliest index for each prefix sum and initialize firstIdx[0] = -1."
+  },
+  {
+    "id": "first-missing-positive",
+    "title": "First Missing Positive",
+    "prompt": "Given an unsorted integer array, find the smallest missing positive integer in O(n) time and O(1) auxiliary space.",
+    "pattern": "Arrays & Prefix Sums",
+    "complexity": "O(n) / O(1)",
+    "trap": "Cyclic Sort (index-as-hash). Sorting takes O(n log n) and a hash set breaks O(1) space.",
+    "cpp": "Guard the swap loop with nums[i] > 0 && nums[i] <= n && nums[nums[i]-1] != nums[i] to avoid infinite loops on duplicates."
+  },
+  {
+    "id": "set-matrix-zeroes",
+    "title": "Set Matrix Zeroes",
+    "prompt": "Given an m×n matrix, if an element is 0, set its entire row and column to 0 in place using O(1) extra space.",
+    "pattern": "Arrays & Prefix Sums",
+    "complexity": "O(m·n) / O(1)",
+    "trap": "Use row 0 and col 0 as markers. Zeroing immediately during the scan corrupts unseen rows and columns.",
+    "cpp": "Track whether col 0 itself needs zeroing in a separate bool so matrix[0][0] doesn't collide for row 0 and col 0."
+  },
+  {
+    "id": "rotate-image",
+    "title": "Rotate Image",
+    "prompt": "Rotate an n×n 2D matrix by 90 degrees clockwise in place without allocating another matrix.",
+    "pattern": "Arrays & Prefix Sums",
+    "complexity": "O(n^2) / O(1)",
+    "trap": "Transpose then reverse each row. Ad-hoc 4-way index rotation is error-prone under OA time pressure.",
+    "cpp": "Loop j from i + 1 to n - 1 during transpose—looping from 0 swaps twice and leaves the matrix unchanged."
+  },
+  {
+    "id": "spiral-matrix",
+    "title": "Spiral Matrix",
+    "prompt": "Given an m×n matrix, return all elements in clockwise spiral order.",
+    "pattern": "Arrays & Prefix Sums",
+    "complexity": "O(m·n) / O(1) extra",
+    "trap": "4-boundary shrink (top, bottom, left, right). Missing boundary re-checks duplicates the middle row/col on non-square matrices.",
+    "cpp": "Re-check if (top <= bottom) before the bottom sweep and if (left <= right) before the left sweep."
+  },
+  {
+    "id": "next-permutation",
+    "title": "Next Permutation",
+    "prompt": "Rearrange an integer array into its lexicographically next greater permutation in place (or lowest order if already maximal).",
+    "pattern": "Arrays & Prefix Sums",
+    "complexity": "O(n) / O(1)",
+    "trap": "Find rightmost ascent i, swap with rightmost element > nums[i], reverse suffix. Sorting the suffix wastes O(n log n).",
+    "cpp": "STL has next_permutation(nums.begin(), nums.end()), but know the 3-step manual logic for interviews."
+  },
+  {
+    "id": "majority-element-ii",
+    "title": "Majority Element II",
+    "prompt": "Given an integer array of size n, find all elements that appear more than floor(n / 3) times in O(n) time and O(1) space.",
+    "pattern": "Arrays & Prefix Sums",
+    "complexity": "O(n) / O(1)",
+    "trap": "Boyer-Moore with 2 candidates. Skipping the second verification pass returns false positives when no majority exists.",
+    "cpp": "Check candidate matches (x == c1 / x == c2) BEFORE checking zero counts so c1 and c2 never hold the same value."
+  },
+  {
+    "id": "longest-subarray-sum-k",
+    "title": "Longest Subarray with Sum K",
+    "prompt": "Given an array of positive, negative, and zero integers and target k, return the length of the longest contiguous subarray summing to k.",
+    "pattern": "Arrays & Prefix Sums",
+    "complexity": "O(n) / O(n)",
+    "trap": "Prefix Sum + earliest-index Hash Map. Two Pointers only works when all elements are strictly non-negative.",
+    "cpp": "Never overwrite mp[pref] if pref already exists—keeping the earliest index maximizes length."
+  },
+
+  {
+    "id": "longest-substr-no-repeat",
+    "title": "Longest Substring Without Repeating Characters",
+    "prompt": "Given a string s, return the length of the longest substring with all unique characters.",
+    "pattern": "Two Pointers & Sliding Window",
+    "complexity": "O(n) / O(1)",
+    "trap": "Variable Sliding Window with last-seen index. Moving left backwards on a stale character index breaks the window.",
+    "cpp": "Use int last[256] initialized to -1 and update l = max(l, last[c] + 1)."
+  },
+  {
+    "id": "min-window-substring",
+    "title": "Minimum Window Substring",
+    "prompt": "Given strings s and t, return the shortest substring of s that contains every character of t (including duplicates).",
+    "pattern": "Two Pointers & Sliding Window",
+    "complexity": "O(n + m) / O(1)",
+    "trap": "Sliding Window with 'formed vs required' counter. Re-scanning a 128-char map every step turns O(n) into O(128·n).",
+    "cpp": "Store bestStart and bestLen as ints and slice s.substr() once at the end instead of copying strings in the loop."
+  },
+  {
+    "id": "longest-repeating-char-rep",
+    "title": "Longest Repeating Character Replacement",
+    "prompt": "Given an uppercase string s and integer k, return the longest substring you can turn into a single repeating character with at most k replacements.",
+    "pattern": "Two Pointers & Sliding Window",
+    "complexity": "O(n) / O(1)",
+    "trap": "Sliding Window tracking maxFreq. Trying to shrink maxFreq accurately isn't needed—window length only needs to grow when a larger maxFreq appears.",
+    "cpp": "Shrink when (r - l + 1) - maxFreq > k; use int cnt[26] = {} instead of unordered_map."
+  },
+  {
+    "id": "container-most-water",
+    "title": "Container With Most Water",
+    "prompt": "Given vertical line heights on the x-axis, pick two lines that hold the most water with the x-axis.",
+    "pattern": "Two Pointers & Sliding Window",
+    "complexity": "O(n) / O(1)",
+    "trap": "Opposite-end Two Pointers. Moving the taller pointer can never increase area because width shrinks and height stays capped by the shorter line.",
+    "cpp": "Advance whichever side has height[l] < height[r] (ties can move either)."
+  },
+  {
+    "id": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "prompt": "Given an elevation map of non-negative bar heights, compute total units of rain water trapped after raining.",
+    "pattern": "Two Pointers & Sliding Window",
+    "complexity": "O(n) / O(1)",
+    "trap": "Two Pointers with leftMax/rightMax. Only the smaller side's max bounds the water at that pointer.",
+    "cpp": "Use long long for total water if OA constraints allow heights up to 10^9."
+  },
+  {
+    "id": "three-sum",
+    "title": "3Sum",
+    "prompt": "Given an integer array, return all unique triplets [a, b, c] that sum to zero.",
+    "pattern": "Two Pointers & Sliding Window",
+    "complexity": "O(n^2) / O(1) extra",
+    "trap": "Sort + fixed i + Two Pointers. Using a hash set for deduplication adds log/hash overhead and messy tuple keys.",
+    "cpp": "Skip duplicates at i > 0 && nums[i] == nums[i-1] AND after every valid hit on l and r."
+  },
+  {
+    "id": "max-consecutive-ones-iii",
+    "title": "Max Consecutive Ones III",
+    "prompt": "Given a binary array and integer k, return the maximum number of consecutive 1s if you can flip at most k 0s.",
+    "pattern": "Two Pointers & Sliding Window",
+    "complexity": "O(n) / O(1)",
+    "trap": "Sliding Window counting zeros. DP over (index, flips) is O(n·k) and TLEs for large k.",
+    "cpp": "Increment zeros when nums[r] == 0 and advance l while zeros > k."
+  },
+  {
+    "id": "fruit-into-baskets",
+    "title": "Fruit Into Baskets",
+    "prompt": "Given an array of fruit types, return the length of the longest contiguous subarray containing at most 2 distinct values.",
+    "pattern": "Two Pointers & Sliding Window",
+    "complexity": "O(n) / O(1)",
+    "trap": "Sliding Window (at most 2 distinct). Resetting left to right - 1 loses valid overlapping tails.",
+    "cpp": "Erase the key from unordered_map when --freq[x] == 0 so freq.size() accurately reflects distinct count."
+  },
+  {
+    "id": "subarrays-k-different",
+    "title": "Subarrays with K Different Integers",
+    "prompt": "Given an integer array and k, count contiguous subarrays that contain exactly k distinct integers.",
+    "pattern": "Two Pointers & Sliding Window",
+    "complexity": "O(n) / O(k)",
+    "trap": "atMost(k) - atMost(k - 1). A single sliding window cannot count 'exact k' directly because multiple valid left bounds exist for one right bound.",
+    "cpp": "Use vector<int> freq(n + 1, 0) instead of unordered_map when values are in [1, n] to stay well under time limits."
+  },
+  {
+    "id": "sliding-window-maximum",
+    "title": "Sliding Window Maximum",
+    "prompt": "Given an array and window size k, return the maximum element inside every contiguous window of size k.",
+    "pattern": "Two Pointers & Sliding Window",
+    "complexity": "O(n) / O(k)",
+    "trap": "Monotonic Deque of indices. A max-heap works in O(n log n) with lazy deletion, while a deque is strictly O(n).",
+    "cpp": "Store indices in deque<int>; pop front if dq.front() <= i - k, pop back while nums[dq.back()] <= nums[i]."
+  },
+
+  {
+    "id": "koko-eating-bananas",
+    "title": "Koko Eating Bananas",
+    "prompt": "Given banana pile sizes and h hours, find the minimum integer eating speed k per hour to finish all piles within h hours.",
+    "pattern": "Binary Search",
+    "complexity": "O(n log M) / O(1)",
+    "trap": "Binary Search on Answer. Linearly testing speeds up to max(piles) = 10^9 TLEs instantly.",
+    "cpp": "Compute ceiling division as (p + mid - 1) / mid and accumulate hours in long long to prevent int overflow."
+  },
+  {
+    "id": "ship-packages-d-days",
+    "title": "Capacity to Ship Packages Within D Days",
+    "prompt": "Given package weights in order and D days, find the minimum ship weight capacity to deliver all packages in order within D days.",
+    "pattern": "Binary Search",
+    "complexity": "O(n log S) / O(1)",
+    "trap": "Binary Search on Answer. Lower bound must be max(weights), not 1, or a single package can never fit.",
+    "cpp": "Set l = *max_element(...) and r = accumulate(..., 0LL); start days = 1 in the feasibility check."
+  },
+  {
+    "id": "split-array-largest-sum",
+    "title": "Split Array Largest Sum",
+    "prompt": "Split a non-negative integer array into k non-empty contiguous subarrays so that the largest subarray sum is minimized.",
+    "pattern": "Binary Search",
+    "complexity": "O(n log S) / O(1)",
+    "trap": "Binary Search on Answer. 2D DP is O(n^2·k) and fails large constraints; greedy partitioning checks feasibility in O(n).",
+    "cpp": "Same feasibility skeleton as Ship Packages: count subarrays needed when capping each sum at mid."
+  },
+  {
+    "id": "aggressive-cows",
+    "title": "Magnetic Force Between Two Balls",
+    "prompt": "Given stall positions and m balls, place the balls in stalls to maximize the minimum distance between any two balls.",
+    "pattern": "Binary Search",
+    "complexity": "O(n log D) / O(1)",
+    "trap": "Sort + Binary Search on Answer (maximize the minimum). Greedy placement works only after sorting positions.",
+    "cpp": "When searching for maximum feasible mid, bias mid upward or save ans = mid and set l = mid + 1."
+  },
+  {
+    "id": "find-min-rotated",
+    "title": "Find Minimum in Rotated Sorted Array",
+    "prompt": "Given a sorted array of unique elements rotated an unknown number of times, return its minimum element in O(log n).",
+    "pattern": "Binary Search",
+    "complexity": "O(log n) / O(1)",
+    "trap": "Compare nums[mid] against nums[r], not nums[l]—comparing to nums[l] breaks when the current window is already unrotated.",
+    "cpp": "Use while (l < r): if (nums[mid] > nums[r]) l = mid + 1; else r = mid; return nums[l]."
+  },
+  {
+    "id": "find-peak-element",
+    "title": "Find Peak Element",
+    "prompt": "Given an array where adjacent elements are distinct, return the index of any element strictly greater than its neighbors in O(log n).",
+    "pattern": "Binary Search",
+    "complexity": "O(log n) / O(1)",
+    "trap": "Binary Search on slope. Even though the array isn't sorted, moving toward the higher neighbor guarantees a peak.",
+    "cpp": "Use while (l < r) and compare nums[mid] < nums[mid + 1] (safe because mid < r)."
+  },
+  {
+    "id": "search-2d-matrix",
+    "title": "Search a 2D Matrix",
+    "prompt": "In an m×n matrix where each row is sorted and each row's first value exceeds the previous row's last value, search for target in O(log(m·n)).",
+    "pattern": "Binary Search",
+    "complexity": "O(log(m·n)) / O(1)",
+    "trap": "Treat as a flattened 1D sorted array. Staircase search from top-right is O(m + n), slower than O(log(m·n)).",
+    "cpp": "Map 1D mid to matrix[mid / cols][mid % cols]; watch out for cols == 0."
+  },
+  {
+    "id": "median-two-sorted",
+    "title": "Median of Two Sorted Arrays",
+    "prompt": "Given two sorted arrays of sizes m and n, return the median of the combined sorted sequence in O(log(min(m, n))).",
+    "pattern": "Binary Search",
+    "complexity": "O(log min(m,n)) / O(1)",
+    "trap": "Binary Search on partition index of the smaller array. Merging both arrays takes O(m + n).",
+    "cpp": "Swap arrays if a.size() > b.size(), and use INT_MIN / INT_MAX sentinels for out-of-bounds partition edges."
+  },
+  {
+    "id": "single-element-sorted",
+    "title": "Single Element in a Sorted Array",
+    "prompt": "In a sorted array where every element appears twice except one that appears once, find the single element in O(log n) time.",
+    "pattern": "Binary Search",
+    "complexity": "O(log n) / O(1)",
+    "trap": "Binary Search on index parity. XORing everything works in O(n), violating the O(log n) requirement.",
+    "cpp": "Snap mid to even with if (mid & 1) mid--; then if (nums[mid] == nums[mid + 1]) l = mid + 2; else r = mid."
+  },
+  {
+    "id": "kth-smallest-matrix",
+    "title": "Kth Smallest Element in a Sorted Matrix",
+    "prompt": "Given an n×n matrix where every row and column is sorted ascending, return the kth smallest element.",
+    "pattern": "Binary Search",
+    "complexity": "O(n log V) / O(1)",
+    "trap": "Binary Search on value range + staircase count <= mid. Indexing mid directly fails because rows can overlap in value.",
+    "cpp": "Use mid = l + (r - l) / 2 to avoid overflow when matrix values can be negative."
+  },
+
+  {
+    "id": "daily-temperatures",
+    "title": "Daily Temperatures",
+    "prompt": "Given daily temperatures, return an array where answer[i] is how many days until a warmer temperature (or 0 if none).",
+    "pattern": "Stacks & Queues",
+    "complexity": "O(n) / O(n)",
+    "trap": "Monotonic Decreasing Stack of indices. Scanning forward per day is O(n^2) on descending inputs.",
+    "cpp": "Use vector<int> st as a stack (faster cache locality than std::stack) and store indices, not values."
+  },
+  {
+    "id": "largest-rect-histogram",
+    "title": "Largest Rectangle in Histogram",
+    "prompt": "Given bar heights of width 1 in a histogram, return the area of the largest rectangle that fits inside.",
+    "pattern": "Stacks & Queues",
+    "complexity": "O(n) / O(n)",
+    "trap": "Monotonic Increasing Stack. Divide-and-conquer degrades to O(n^2) on sorted histograms.",
+    "cpp": "Iterate i from 0 to n (treating h = (i == n ? 0 : heights[i])) to flush remaining bars cleanly."
+  },
+  {
+    "id": "next-greater-element-ii",
+    "title": "Next Greater Element II",
+    "prompt": "Given a circular integer array, return the next strictly greater number for every element (or -1 if none exists).",
+    "pattern": "Stacks & Queues",
+    "complexity": "O(n) / O(n)",
+    "trap": "Monotonic Stack over 2n indices (i % n). Only scanning once misses wrap-around elements near the end.",
+    "cpp": "Only push indices onto the stack during the first pass (i < n) so the stack never grows past n."
+  },
+  {
+    "id": "asteroid-collision",
+    "title": "Asteroid Collision",
+    "prompt": "Asteroids move right (+) or left (-) at equal speed; colliding asteroids destroy the smaller one (or both if equal). Return survivors.",
+    "pattern": "Stacks & Queues",
+    "complexity": "O(n) / O(n)",
+    "trap": "Simulation Stack. A collision ONLY happens when stack top is positive and incoming asteroid is negative (not vice versa).",
+    "cpp": "Use a bool alive = true flag in the while-loop to handle equal-size mutual destruction cleanly."
+  },
+  {
+    "id": "sum-subarray-minimums",
+    "title": "Sum of Subarray Minimums",
+    "prompt": "Given an integer array, return the sum of min(b) over every contiguous subarray b, modulo 10^9 + 7.",
+    "pattern": "Stacks & Queues",
+    "complexity": "O(n) / O(n)",
+    "trap": "Contribution technique via Monotonic Stack (PLE & NLE). Using strict '<' on both sides double-counts duplicate minimums.",
+    "cpp": "Use '<' on one side and '<=' on the other, and multiply 1LL * arr[i] * left * right % MOD."
+  },
+  {
+    "id": "min-stack",
+    "title": "Min Stack",
+    "prompt": "Design a stack supporting push, pop, top, and getMin all in O(1) time.",
+    "pattern": "Stacks & Queues",
+    "complexity": "O(1) per op / O(n)",
+    "trap": "Store {val, currentMin} pairs. A min-heap takes O(log n) and doesn't handle arbitrary pops cleanly.",
+    "cpp": "vector<pair<int,int>> st is cleaner and avoids the signed-overflow pitfalls of the encoded-diff trick."
+  },
+  {
+    "id": "eval-rpn",
+    "title": "Evaluate Reverse Polish Notation",
+    "prompt": "Evaluate an arithmetic expression given in postfix (Reverse Polish) notation with +, -, *, and integer division truncating toward zero.",
+    "pattern": "Stacks & Queues",
+    "complexity": "O(n) / O(n)",
+    "trap": "Operand Stack. Popping right-hand operand first matters for non-commutative ops (- and /).",
+    "cpp": "C++ integer division already truncates toward zero; use long long on the stack if intermediate values exceed 32-bit."
+  },
+  {
+    "id": "decode-string",
+    "title": "Decode String",
+    "prompt": "Decode nested strings of the form k[encoded_string] where encoded_string repeats k times (e.g. '3[a2[c]]' -> 'accaccacc').",
+    "pattern": "Stacks & Queues",
+    "complexity": "O(output) / O(output)",
+    "trap": "Pair Stack of (prevString, repeatCount). Parsing only single-digit k fails on multi-digit counts like '12[a]'.",
+    "cpp": "Accumulate k = k * 10 + (c - '0') and reset both k = 0 and cur = \"\" when pushing on '['."
+  },
+  {
+    "id": "basic-calculator-ii",
+    "title": "Basic Calculator II",
+    "prompt": "Evaluate a string expression containing non-negative integers, +, -, *, /, and spaces without parentheses.",
+    "pattern": "Stacks & Queues",
+    "complexity": "O(n) / O(1)",
+    "trap": "Process * and / immediately against lastTerm, defer + and - into total. Evaluating strictly left-to-right breaks operator precedence.",
+    "cpp": "Trigger the apply logic on every operator OR at i == s.size() - 1 so the trailing number isn't dropped."
+  },
+  {
+    "id": "car-fleet",
+    "title": "Car Fleet",
+    "prompt": "Given car positions, speeds, and a target mile, cars can't pass and merge into fleets. Return how many fleets reach the target.",
+    "pattern": "Stacks & Queues",
+    "complexity": "O(n log n) / O(n)",
+    "trap": "Sort by position descending + monotonic arrival-time stack. Comparing integer speeds ignores starting distance.",
+    "cpp": "Compute arrival time as double(target - pos) / speed; never use integer division."
+  },
+
+  {
+    "id": "reverse-k-group",
+    "title": "Reverse Nodes in k-Group",
+    "prompt": "Given a linked list, reverse nodes in groups of k. Leave any trailing group smaller than k in its original order.",
+    "pattern": "Linked Lists & Intervals",
+    "complexity": "O(n) / O(1)",
+    "trap": "Iterative pointer reversal with lookahead check. Reversing before confirming k nodes remain corrupts the tail.",
+    "cpp": "Use a stack-allocated ListNode dummy(0, head) so you never allocate heap memory or special-case the new head."
+  },
+  {
+    "id": "lru-cache",
+    "title": "LRU Cache",
+    "prompt": "Design a fixed-capacity key-value cache with O(1) get and put that evicts the least recently used key when full.",
+    "pattern": "Linked Lists & Intervals",
+    "complexity": "O(1) per op / O(C)",
+    "trap": "Hash Map + Doubly Linked List. A singly linked list can't unlink a middle node in O(1).",
+    "cpp": "Use std::list<pair<int,int>> + unordered_map<int, list<pair<int,int>>::iterator> and lst.splice() to move to front in O(1)."
+  },
+  {
+    "id": "copy-random-list",
+    "title": "Copy List with Random Pointer",
+    "prompt": "Deep-copy a linked list where each node has both a next pointer and a random pointer to any node or null.",
+    "pattern": "Linked Lists & Intervals",
+    "complexity": "O(n) / O(1) or O(n)",
+    "trap": "Hash Map (old -> new) or interleaved A->A'->B->B' nodes. Creating random targets on the fly without a map creates duplicate nodes.",
+    "cpp": "If using the O(1) interleave method, restore the original list's next pointers cleanly or the judge will reject it."
+  },
+  {
+    "id": "reorder-list",
+    "title": "Reorder List",
+    "prompt": "Reorder L0 -> L1 -> ... -> Ln into L0 -> Ln -> L1 -> Ln-1 -> ... in place without modifying node values.",
+    "pattern": "Linked Lists & Intervals",
+    "complexity": "O(n) / O(1)",
+    "trap": "Find middle (Fast/Slow) + reverse second half + zip merge. Forgetting to sever mid->next = nullptr creates a cycle.",
+    "cpp": "Always set slow->next = nullptr after splitting the two halves."
+  },
+  {
+    "id": "find-duplicate-number",
+    "title": "Find the Duplicate Number",
+    "prompt": "Given n + 1 integers each in [1, n] with exactly one repeated number (possibly repeated >2 times), find it in O(n) time and O(1) space without modifying the array.",
+    "pattern": "Linked Lists & Intervals",
+    "complexity": "O(n) / O(1)",
+    "trap": "Floyd's Cycle Detection treating nums[i] as next pointer. Sum/XOR tricks fail when the duplicate appears 3+ times.",
+    "cpp": "Start both slow and fast at nums[0], advance until equal, then reset slow = nums[0] and step both by 1."
+  },
+  {
+    "id": "insert-interval",
+    "title": "Insert Interval",
+    "prompt": "Given sorted non-overlapping intervals and a new interval, insert it and merge any overlaps in O(n) time.",
+    "pattern": "Linked Lists & Intervals",
+    "complexity": "O(n) / O(n)",
+    "trap": "3-phase linear pass (strictly before, overlapping merge, strictly after). Re-sorting loses the O(n) guarantee.",
+    "cpp": "Overlap condition in phase 2 is intervals[i][0] <= newInt[1], updating both min start and max end."
+  },
+  {
+    "id": "non-overlapping-intervals",
+    "title": "Non-overlapping Intervals",
+    "prompt": "Given a collection of intervals, return the minimum number of intervals to remove so the rest are non-overlapping.",
+    "pattern": "Linked Lists & Intervals",
+    "complexity": "O(n log n) / O(1)",
+    "trap": "Greedy sort by END time (earliest finish). Sorting by start time or shortest duration fails on nested intervals.",
+    "cpp": "Sort with [](const auto& a, const auto& b){ return a[1] < b[1]; }—pass by const ref to avoid copying vectors."
+  },
+  {
+    "id": "meeting-rooms-ii",
+    "title": "Meeting Rooms II",
+    "prompt": "Given meeting time intervals [start, end], return the minimum number of conference rooms required simultaneously.",
+    "pattern": "Linked Lists & Intervals",
+    "complexity": "O(n log n) / O(n)",
+    "trap": "Sweep-line events or Sort by start + Min-Heap of end times. Counting only adjacent overlaps misses 3+ concurrent meetings.",
+    "cpp": "In sweep-line, process end events (-1) before start events (+1) at equal timestamps so touching meetings reuse a room."
+  },
+  {
+    "id": "min-arrows-balloons",
+    "title": "Minimum Number of Arrows to Burst Balloons",
+    "prompt": "Given horizontal balloon spans [xstart, xend], find the minimum vertical arrows needed to burst all balloons.",
+    "pattern": "Linked Lists & Intervals",
+    "complexity": "O(n log n) / O(1)",
+    "trap": "Greedy sort by end coordinate and shoot at end. Merging full unions instead of intersections over-groups disjoint balloons.",
+    "cpp": "Never compare with a[1] - b[1] in C++ comparators—coordinates reach INT_MIN/INT_MAX and overflow; use a[1] < b[1]."
+  },
+  {
+    "id": "interval-list-intersections",
+    "title": "Interval List Intersections",
+    "prompt": "Given two lists of disjoint sorted closed intervals, return all pairwise intersections.",
+    "pattern": "Linked Lists & Intervals",
+    "complexity": "O(n + m) / O(1) extra",
+    "trap": "Two Pointers advancing whichever interval ends earlier. Advancing by start time misses a long interval overlapping multiple short ones.",
+    "cpp": "Intersection exists iff max(A[i][0], B[j][0]) <= min(A[i][1], B[j][1])."
+  },
+
+  {
+    "id": "lca-binary-tree",
+    "title": "Lowest Common Ancestor of a Binary Tree",
+    "prompt": "Given a binary tree and two nodes p and q, return their lowest common ancestor.",
+    "pattern": "Trees & BST",
+    "complexity": "O(n) / O(h)",
+    "trap": "Post-order DFS returning matched node or split point. Checking root == p || root == q handles the case where one node is an ancestor of the other.",
+    "cpp": "If both left and right calls return non-null, return root; otherwise return left ? left : right."
+  },
+  {
+    "id": "diameter-binary-tree",
+    "title": "Diameter of Binary Tree",
+    "prompt": "Return the length (in edges) of the longest path between any two nodes in a binary tree.",
+    "pattern": "Trees & BST",
+    "complexity": "O(n) / O(h)",
+    "trap": "Post-order DFS updating global best = max(best, L + R). Assuming the longest path passes through the root fails on skewed subtrees.",
+    "cpp": "Return 1 + max(L, R) to the parent, while updating best with L + R (edges, not nodes)."
+  },
+  {
+    "id": "binary-tree-max-path-sum",
+    "title": "Binary Tree Maximum Path Sum",
+    "prompt": "Given a binary tree with positive and negative node values, find the maximum sum of any non-empty path between two nodes.",
+    "pattern": "Trees & BST",
+    "complexity": "O(n) / O(h)",
+    "trap": "Post-order DFS clamping negative branches to 0. Returning a forked path (L + val + R) upward creates an invalid Y-shaped path.",
+    "cpp": "Initialize best = INT_MIN, not 0, so all-negative trees return the least negative node."
+  },
+  {
+    "id": "serialize-deserialize-bt",
+    "title": "Serialize and Deserialize Binary Tree",
+    "prompt": "Design an algorithm to encode a binary tree into a string and decode it back to the exact tree structure.",
+    "pattern": "Trees & BST",
+    "complexity": "O(n) / O(n)",
+    "trap": "Pre-order or BFS with explicit null markers ('#'). Pre-order alone without null markers is ambiguous.",
+    "cpp": "Use stringstream with getline(ss, tok, ',') for fast, zero-bug parsing in C++."
+  },
+  {
+    "id": "construct-bt-pre-in",
+    "title": "Construct Binary Tree from Preorder and Inorder",
+    "prompt": "Given unique preorder and inorder traversal arrays of a binary tree, reconstruct and return the tree.",
+    "pattern": "Trees & BST",
+    "complexity": "O(n) / O(n)",
+    "trap": "Preorder supplies the root; inorder splits left/right subtrees. Linearly searching inorder each call degrades to O(n^2).",
+    "cpp": "Pre-index inorder values in an unordered_map<int,int> and pass a reference int& preIdx (build left before right)."
+  },
+  {
+    "id": "right-side-view",
+    "title": "Binary Tree Right Side View",
+    "prompt": "Return the values of nodes visible when looking at a binary tree from the right side, ordered top to bottom.",
+    "pattern": "Trees & BST",
+    "complexity": "O(n) / O(w)",
+    "trap": "Level-order BFS (last node per level) or right-first DFS. Walking only root->right misses deeper left-subtree nodes.",
+    "cpp": "Capture int sz = q.size() at the start of each BFS level—never call q.size() inside the for-loop condition."
+  },
+  {
+    "id": "validate-bst",
+    "title": "Validate Binary Search Tree",
+    "prompt": "Determine whether a binary tree is a valid Binary Search Tree (all left descendants strictly smaller, right strictly larger).",
+    "pattern": "Trees & BST",
+    "complexity": "O(n) / O(h)",
+    "trap": "DFS passing (minBound, maxBound) or strict inorder check. Comparing only root->left < root < root->right misses deep subtree violations.",
+    "cpp": "Use LLONG_MIN and LLONG_MAX for bounds because node values can equal INT_MIN or INT_MAX."
+  },
+  {
+    "id": "kth-smallest-bst",
+    "title": "Kth Smallest Element in a BST",
+    "prompt": "Given the root of a BST and integer k, return the kth smallest node value.",
+    "pattern": "Trees & BST",
+    "complexity": "O(h + k) / O(h)",
+    "trap": "Iterative inorder traversal stopping at k. Full recursive traversal into a vector wastes O(n) time and space.",
+    "cpp": "Keep a stack<TreeNode*>, push left spine, pop, decrement k, and stop immediately when k == 0."
+  },
+  {
+    "id": "burn-binary-tree",
+    "title": "Amount of Time for Binary Tree to Be Infected",
+    "prompt": "Starting from a target node in a binary tree, infection spreads to parent and children every minute. Return minutes to infect the whole tree.",
+    "pattern": "Trees & BST",
+    "complexity": "O(n) / O(n)",
+    "trap": "Build parent pointers (or undirected adjacency list) + BFS from target. Standard top-down tree traversal cannot move upward to ancestors.",
+    "cpp": "One DFS maps node -> parent; then run BFS with an unordered_set<TreeNode*> visited."
+  },
+  {
+    "id": "flatten-bt-linked-list",
+    "title": "Flatten Binary Tree to Linked List",
+    "prompt": "Flatten a binary tree in place into a right-skewed linked list following preorder traversal.",
+    "pattern": "Trees & BST",
+    "complexity": "O(n) / O(1)",
+    "trap": "Morris-style rewiring (attach right subtree to rightmost node of left subtree). Overwriting cur->right before saving it drops the right subtree.",
+    "cpp": "Always set cur->left = nullptr after moving cur->left to cur->right."
+  },
+
+  {
+    "id": "rotting-oranges",
+    "title": "Rotting Oranges",
+    "prompt": "In a grid of fresh and rotten oranges, rot spreads 4-directionally every minute. Return minutes until no fresh oranges remain, or -1.",
+    "pattern": "Graphs",
+    "complexity": "O(m·n) / O(m·n)",
+    "trap": "Multi-source BFS. Running DFS or separate BFS from each rotten orange breaks simultaneous wave timing.",
+    "cpp": "Push all initial rotten cells at t=0, mark visited on enqueue (not dequeue), and return 0 early if fresh == 0."
+  },
+  {
+    "id": "clone-graph",
+    "title": "Clone Graph",
+    "prompt": "Given a reference to a node in a connected undirected graph, return a deep copy of the entire graph.",
+    "pattern": "Graphs",
+    "complexity": "O(V + E) / O(V)",
+    "trap": "DFS/BFS with unordered_map<Node*, Node*> mapping original to clone. Cloning before inserting into the map causes infinite recursion on cycles.",
+    "cpp": "Insert mp[u] = new Node(u->val) BEFORE recursing on neighbors, and guard for node == nullptr."
+  },
+  {
+    "id": "word-ladder",
+    "title": "Word Ladder",
+    "prompt": "Given beginWord, endWord, and a dictionary, return the shortest transformation length changing 1 letter at a time using dictionary words.",
+    "pattern": "Graphs",
+    "complexity": "O(N·L·26) / O(N)",
+    "trap": "Unweighted shortest path = BFS. Building an explicit O(N^2·L) adjacency graph TLEs; mutate each character 'a'..'z' and look up in a hash set.",
+    "cpp": "Erase words from unordered_set<string> dict as soon as you enqueue them to act as visited."
+  },
+  {
+    "id": "network-delay-time",
+    "title": "Network Delay Time",
+    "prompt": "Given a weighted directed graph with non-negative times and source k, return the minimum time for all n nodes to receive a signal (or -1).",
+    "pattern": "Graphs",
+    "complexity": "O((V + E) log V) / O(V + E)",
+    "trap": "Dijkstra's algorithm. Plain BFS minimizes hop count, not total edge weight.",
+    "cpp": "Use priority_queue<pair<int,int>, vector<pair<int,int>>, greater<>> and skip stale entries with if (d > dist[u]) continue;."
+  },
+  {
+    "id": "cheapest-flights-k-stops",
+    "title": "Cheapest Flights Within K Stops",
+    "prompt": "Given directed flight prices, source, destination, and max k stops, return the cheapest price (or -1).",
+    "pattern": "Graphs",
+    "complexity": "O(k·E) / O(V)",
+    "trap": "Bellman-Ford (k + 1 rounds) or stops-tracked BFS. Standard Dijkstra prunes a slightly pricier path that uses fewer stops and reaches dst.",
+    "cpp": "Relax into a copy vector<int> nextDist = dist each round so a single iteration never chains multiple edges."
+  },
+  {
+    "id": "redundant-connection",
+    "title": "Redundant Connection",
+    "prompt": "Given a graph that started as an n-node tree plus one extra undirected edge, return the edge that creates a cycle (last one if multiple).",
+    "pattern": "Graphs",
+    "complexity": "O(n·α(n)) / O(n)",
+    "trap": "Disjoint Set Union (DSU). The first edge whose endpoints already share a root is the redundant edge.",
+    "cpp": "Implement path compression in find(x) and union by size/rank in ~10 lines."
+  },
+  {
+    "id": "accounts-merge",
+    "title": "Accounts Merge",
+    "prompt": "Given accounts [name, email1, email2...], merge any two accounts sharing at least one email and return sorted emails per merged account.",
+    "pattern": "Graphs",
+    "complexity": "O(N log N) / O(N)",
+    "trap": "DSU (or DFS) over emails/account indices. Merging only pairwise in one pass misses transitive chains (A shares with B, B with C).",
+    "cpp": "Map each email to its first-seen account index and union(idx, emailToAcc[email])."
+  },
+  {
+    "id": "alien-dictionary",
+    "title": "Alien Dictionary",
+    "prompt": "Given a list of words sorted in an unknown alien alphabet, derive a valid character ordering (or empty string if invalid).",
+    "pattern": "Graphs",
+    "complexity": "O(C) / O(1)",
+    "trap": "Topological Sort (Kahn's BFS) from first differing char of adjacent words. Missing the invalid prefix edge case ('abc' before 'ab') fails hidden tests.",
+    "cpp": "Deduplicate edges before incrementing in-degree, and check result.size() == uniqueChars.size() to detect cycles."
+  },
+  {
+    "id": "is-graph-bipartite",
+    "title": "Is Graph Bipartite?",
+    "prompt": "Given an undirected adjacency list, determine if the vertices can be partitioned into two sets such that every edge connects vertices in opposite sets.",
+    "pattern": "Graphs",
+    "complexity": "O(V + E) / O(V)",
+    "trap": "2-Coloring BFS/DFS. Running BFS only from node 0 misses odd cycles in disconnected components.",
+    "cpp": "Loop over all nodes 0..n-1; start BFS whenever color[i] == -1 and color neighbors with 1 - color[u]."
+  },
+  {
+    "id": "critical-connections",
+    "title": "Critical Connections in a Network",
+    "prompt": "Given an undirected connected network of n servers, return all edges whose removal disconnects the graph (bridges).",
+    "pattern": "Graphs",
+    "complexity": "O(V + E) / O(V + E)",
+    "trap": "Tarjan's Bridge-Finding DFS (tin & low arrays). Removing each edge and running DFS is O(E·(V + E)) and TLEs.",
+    "cpp": "An edge (u, v) is a bridge iff low[v] > tin[u] (strict '>', never '>='); ignore the immediate parent edge."
+  },
+
+  {
+    "id": "top-k-frequent",
+    "title": "Top K Frequent Elements",
+    "prompt": "Given an integer array and k, return the k most frequent elements in better than O(n log n) time.",
+    "pattern": "Heaps & Greedy",
+    "complexity": "O(n) or O(n log k) / O(n)",
+    "trap": "Bucket Sort by frequency or Min-Heap of size k. Sorting the entire frequency map is O(n log n).",
+    "cpp": "For bucket sort, vector<vector<int>> buckets(n + 1) gives guaranteed O(n) with no heap comparator boilerplate."
+  },
+  {
+    "id": "merge-k-sorted-lists",
+    "title": "Merge k Sorted Lists",
+    "prompt": "Given an array of k sorted linked lists, merge them into one sorted linked list.",
+    "pattern": "Heaps & Greedy",
+    "complexity": "O(N log k) / O(k)",
+    "trap": "Min-Heap of list heads (or divide-and-conquer pairwise merge). Merging sequentially into one growing list is O(N·k).",
+    "cpp": "Skip nullptr heads before pushing into the min-heap, and push node->next right after popping node."
+  },
+  {
+    "id": "find-median-data-stream",
+    "title": "Find Median from Data Stream",
+    "prompt": "Design a structure supporting addNum(x) and findMedian() over a continuous stream of integers.",
+    "pattern": "Heaps & Greedy",
+    "complexity": "O(log n) add, O(1) median",
+    "trap": "Two Heaps (max-heap lower half, min-heap upper half). Sorting on each query is O(n log n) per call.",
+    "cpp": "Always push into lo, move lo.top() to hi, then rebalance if hi.size() > lo.size() so lo holds the extra element on odd counts."
+  },
+  {
+    "id": "task-scheduler",
+    "title": "Task Scheduler",
+    "prompt": "Given CPU task labels and cooldown n between identical tasks, return the minimum intervals needed to finish all tasks.",
+    "pattern": "Heaps & Greedy",
+    "complexity": "O(N) / O(1)",
+    "trap": "Greedy frame math or Max-Heap + cooldown queue. Ignoring ties for maxFreq undercounts the final partial frame.",
+    "cpp": "Formula shortcut: max((int)tasks.size(), (maxFreq - 1) * (n + 1) + countOfMaxFreq)."
+  },
+  {
+    "id": "reorganize-string",
+    "title": "Reorganize String",
+    "prompt": "Rearrange a string's characters so no two adjacent characters are identical, or return empty string if impossible.",
+    "pattern": "Heaps & Greedy",
+    "complexity": "O(n log 26) / O(1)",
+    "trap": "Max-Heap greedily picking the highest-frequency char different from the last placed char. Impossible iff maxFreq > (n + 1) / 2.",
+    "cpp": "Hold the previous {cnt - 1, ch} outside the heap for one turn, pushing it back only after placing the next char."
+  },
+  {
+    "id": "jump-game-ii",
+    "title": "Jump Game II",
+    "prompt": "Given max jump lengths from each index, return the minimum number of jumps to reach the last index (guaranteed reachable).",
+    "pattern": "Heaps & Greedy",
+    "complexity": "O(n) / O(1)",
+    "trap": "Greedy implicit BFS (track current level end and farthest reach). O(n^2) DP TLEs on large arrays.",
+    "cpp": "Loop i only up to n - 2; if you loop to n - 1, you accidentally add an extra jump when already at the end."
+  },
+  {
+    "id": "gas-station",
+    "title": "Gas Station",
+    "prompt": "Given circular gas[i] and travel cost[i] to next station, return the unique starting index that completes the circuit, or -1.",
+    "pattern": "Heaps & Greedy",
+    "complexity": "O(n) / O(1)",
+    "trap": "Greedy reset when tank < 0. If totalGas >= totalCost, a solution is guaranteed and no station between start and the failure point can succeed.",
+    "cpp": "Track both totalSurplus and currentTank in a single pass; reset start = i + 1 and currentTank = 0 whenever currentTank < 0."
+  },
+  {
+    "id": "candy",
+    "title": "Candy",
+    "prompt": "Children in a line have ratings; each gets at least 1 candy and strictly higher-rated neighbors get more candies. Return minimum total candies.",
+    "pattern": "Heaps & Greedy",
+    "complexity": "O(n) / O(n)",
+    "trap": "Two-pass Greedy (left-to-right, then right-to-left). A single left-to-right pass cannot satisfy descending slopes.",
+    "cpp": "On the right-to-left pass, use candies[i] = max(candies[i], candies[i+1] + 1) so you don't break the left-pass invariant."
+  },
+  {
+    "id": "partition-labels",
+    "title": "Partition Labels",
+    "prompt": "Partition a string into as many contiguous parts as possible so each letter appears in at most one part. Return part sizes.",
+    "pattern": "Heaps & Greedy",
+    "complexity": "O(n) / O(1)",
+    "trap": "Greedy farthest-last-occurrence sweep. Cutting as soon as the first character ends splits characters introduced mid-part.",
+    "cpp": "Precompute int last[26]; close a partition whenever i == end, then set start = i + 1."
+  },
+  {
+    "id": "ipo-maximize-capital",
+    "title": "IPO (Maximize Capital)",
+    "prompt": "Given k project picks, initial capital w, and each project's profit and required capital, return maximum final capital.",
+    "pattern": "Heaps & Greedy",
+    "complexity": "O(n log n) / O(n)",
+    "trap": "Sort projects by required capital + Max-Heap of profits for all currently affordable projects. Picking highest profit-to-capital ratio is suboptimal.",
+    "cpp": "Advance a single sorted pointer while capital[i] <= w to push into the max-heap; break early if the heap is empty."
+  },
+
+  {
+    "id": "combination-sum",
+    "title": "Combination Sum",
+    "prompt": "Given distinct positive candidates and a target, return all unique combinations summing to target where each number can be reused unlimited times.",
+    "pattern": "Backtracking & Tries",
+    "complexity": "O(2^(T/M)) / O(T/M)",
+    "trap": "Backtracking with start index. Restarting the loop from 0 generates duplicate permutations like [2,3] and [3,2].",
+    "cpp": "Sort candidates first and break the loop as soon as candidates[i] > remain for fast pruning."
+  },
+  {
+    "id": "subsets-ii",
+    "title": "Subsets II",
+    "prompt": "Given an integer array that may contain duplicates, return all unique subsets.",
+    "pattern": "Backtracking & Tries",
+    "complexity": "O(n·2^n) / O(n)",
+    "trap": "Sort + skip same-level duplicates (if i > start && nums[i] == nums[i-1] continue). Putting subsets into a set wastes O(n log(2^n)).",
+    "cpp": "The condition MUST be i > start (not i > 0), otherwise you block picking a duplicate at deeper recursion levels."
+  },
+  {
+    "id": "permutations-ii",
+    "title": "Permutations II",
+    "prompt": "Given an array that may contain duplicate numbers, return all unique permutations.",
+    "pattern": "Backtracking & Tries",
+    "complexity": "O(n·n!) / O(n)",
+    "trap": "Sort + used[] array + skip when nums[i] == nums[i-1] && !used[i-1]. Swapping in place breaks sorted order for duplicate checks.",
+    "cpp": "Using !used[i-1] forces identical elements to be chosen strictly left-to-right, eliminating duplicate branches."
+  },
+  {
+    "id": "n-queens",
+    "title": "N-Queens",
+    "prompt": "Place n queens on an n×n chessboard so no two attack each other; return all distinct board configurations.",
+    "pattern": "Backtracking & Tries",
+    "complexity": "O(n!) / O(n)",
+    "trap": "Row-by-row Backtracking with O(1) col/diag bitmasks or bool arrays. Scanning the board on every placement adds O(n) per node.",
+    "cpp": "Shift the main diagonal index by (r - c + n - 1) so negative indices never access out-of-bounds memory."
+  },
+  {
+    "id": "palindrome-partitioning",
+    "title": "Palindrome Partitioning",
+    "prompt": "Given a string s, return all ways to partition s such that every substring in the partition is a palindrome.",
+    "pattern": "Backtracking & Tries",
+    "complexity": "O(n·2^n) / O(n)",
+    "trap": "Backtracking over cut positions. DP only counts or minimizes cuts; listing all actual partitions requires Backtracking.",
+    "cpp": "Precompute bool pal[16][16] or pass indices (l, r) to an inline isPal helper before calling s.substr()."
+  },
+  {
+    "id": "generate-parentheses",
+    "title": "Generate Parentheses",
+    "prompt": "Given n pairs of parentheses, generate all combinations of well-formed parentheses.",
+    "pattern": "Backtracking & Tries",
+    "complexity": "O(4^n / sqrt(n)) / O(n)",
+    "trap": "Backtracking with (open, close) counts. Generating all 2^(2n) strings and validating wastes exponential work.",
+    "cpp": "Add '(' if open < n; add ')' only if close < open; mutate one string with push_back/pop_back."
+  },
+  {
+    "id": "sudoku-solver",
+    "title": "Sudoku Solver",
+    "prompt": "Fill empty cells in a partially completed 9×9 Sudoku board in place so each row, column, and 3×3 box contains digits 1–9.",
+    "pattern": "Backtracking & Tries",
+    "complexity": "O(9^E) / O(1)",
+    "trap": "Backtracking with row/col/box bitmasks. Forgetting to return bool immediately on solution causes backtracking to erase the solved board.",
+    "cpp": "Box index is (r / 3) * 3 + (c / 3); use 9-bit int masks for O(1) validity checks."
+  },
+  {
+    "id": "implement-trie",
+    "title": "Implement Trie (Prefix Tree)",
+    "prompt": "Implement insert(word), search(word), and startsWith(prefix) for lowercase English strings.",
+    "pattern": "Backtracking & Tries",
+    "complexity": "O(L) per op / O(total chars)",
+    "trap": "Fixed 26-child TrieNode with isEnd flag. A hash set handles search() in O(L) but cannot answer startsWith() without scanning all words.",
+    "cpp": "Use TrieNode* next[26] = {} (or a flat vector<Node> pool) instead of unordered_map<char, Node*> to avoid heavy heap overhead."
+  },
+  {
+    "id": "word-search-ii",
+    "title": "Word Search II",
+    "prompt": "Given an m×n character board and a list of up to 30,000 words, return all words from the list that exist on the board.",
+    "pattern": "Backtracking & Tries",
+    "complexity": "O(m·n·3^L) / O(total chars)",
+    "trap": "Build a Trie of words + single DFS from each board cell. Running Word Search separately per word TLEs by a factor of 30,000.",
+    "cpp": "Clear node->word after finding it to avoid duplicates, and prune empty Trie branches as you backtrack."
+  },
+  {
+    "id": "max-xor-two-numbers",
+    "title": "Maximum XOR of Two Numbers in an Array",
+    "prompt": "Given an integer array, return the maximum bitwise XOR of any two elements in O(n) time.",
+    "pattern": "Backtracking & Tries",
+    "complexity": "O(32·n) / O(32·n)",
+    "trap": "Bitwise Trie (MSB bit 30 down to 0), greedily taking the opposite bit. Pairwise comparison is O(n^2).",
+    "cpp": "Check bit with (x >> b) & 1; insert and query using a flat vector<array<int,2>> pool to beat strict OA time limits."
+  },
+
+  {
+    "id": "lis",
+    "title": "Longest Increasing Subsequence",
+    "prompt": "Given an integer array, return the length of the longest strictly increasing subsequence.",
+    "pattern": "Dynamic Programming",
+    "complexity": "O(n log n) / O(n)",
+    "trap": "Patience Sorting (tails + binary search) or O(n^2) 1D DP. Greedy picking the next larger element misses longer subsequences starting later.",
+    "cpp": "Use lower_bound on tails for strictly increasing; swap to upper_bound if non-decreasing is allowed."
+  },
+  {
+    "id": "lcs",
+    "title": "Longest Common Subsequence",
+    "prompt": "Given two strings text1 and text2, return the length of their longest common subsequence.",
+    "pattern": "Dynamic Programming",
+    "complexity": "O(n·m) / O(min(n,m))",
+    "trap": "2D DP matching characters from either end. Greedy matching the first shared letter can block a longer alignment later.",
+    "cpp": "Use 1-indexed DP table (size n+1 by m+1) so base cases at row/col 0 require zero boundary ifs."
+  },
+  {
+    "id": "edit-distance",
+    "title": "Edit Distance",
+    "prompt": "Given two strings word1 and word2, return the minimum insert, delete, or replace operations to convert word1 into word2.",
+    "pattern": "Dynamic Programming",
+    "complexity": "O(n·m) / O(m)",
+    "trap": "2D DP over prefixes. Computing LCS and taking differences fails because replacements cost 1, not 2.",
+    "cpp": "Initialize dp[i][0] = i and dp[0][j] = j (converting to/from empty string); forgetting this gives wrong answers."
+  },
+  {
+    "id": "word-break",
+    "title": "Word Break",
+    "prompt": "Given string s and a dictionary of words, return true if s can be segmented into a sequence of dictionary words.",
+    "pattern": "Dynamic Programming",
+    "complexity": "O(n^2·L) / O(n)",
+    "trap": "1D DP (dp[i] = prefix s[0..i) is segmentable). Greedy longest-match fails on cases like 'aaaaaaa' with ['aaa', 'aaaa'].",
+    "cpp": "Store dict in unordered_set<string> and break the inner loop immediately once dp[i] becomes true."
+  },
+  {
+    "id": "decode-ways",
+    "title": "Decode Ways",
+    "prompt": "Digits '1'-'26' map to 'A'-'Z'. Given a digit string, count the total number of ways to decode it.",
+    "pattern": "Dynamic Programming",
+    "complexity": "O(n) / O(1)",
+    "trap": "1D DP. Greedy grouping misses overlapping 1-digit and 2-digit splits, and '0' can only pair with '1' or '2'.",
+    "cpp": "Check s[i-1] != '0' before adding dp[i-1], and check two-digit value is in [10, 26] (not just <= 26, which wrongly accepts '06')."
+  },
+  {
+    "id": "partition-equal-subset",
+    "title": "Partition Equal Subset Sum",
+    "prompt": "Given a positive integer array, return true if it can be partitioned into two subsets with equal sum.",
+    "pattern": "Dynamic Programming",
+    "complexity": "O(n·S) / O(S)",
+    "trap": "0/1 Knapsack Subset Sum for target = total / 2. Greedy balancing into two buckets fails on inputs like [3, 3, 3, 4, 5].",
+    "cpp": "Return false immediately if total % 2 != 0; iterate sum j BACKWARDS from target down to num so each element is used once."
+  },
+  {
+    "id": "target-sum",
+    "title": "Target Sum",
+    "prompt": "Given non-negative integers and target, assign '+' or '-' to every element. Count expressions evaluating to target.",
+    "pattern": "Dynamic Programming",
+    "complexity": "O(n·S) / O(S)",
+    "trap": "Reduce to subset sum count: P = (total + target) / 2. Brute-force 2^n recursion TLEs; zeros double the count.",
+    "cpp": "Check abs(target) > total || (total + target) % 2 != 0 first, and loop j down to 0 (including 0) to handle zeros properly."
+  },
+  {
+    "id": "burst-balloons",
+    "title": "Burst Balloons",
+    "prompt": "Bursting balloon i earns nums[i-1]*nums[i]*nums[i+1] coins (boundaries = 1). Return the maximum coins possible.",
+    "pattern": "Dynamic Programming",
+    "complexity": "O(n^3) / O(n^2)",
+    "trap": "Interval DP choosing the LAST balloon k to burst in (l, r). Choosing the first balloon couples left and right subproblems because neighbors change.",
+    "cpp": "Pad nums with 1 at both ends and iterate interval length from 2 up to n + 1."
+  },
+  {
+    "id": "buy-sell-stock-cooldown",
+    "title": "Best Time to Buy and Sell Stock with Cooldown",
+    "prompt": "Given daily stock prices, maximize profit with unlimited transactions, holding at most 1 share, and a mandatory 1-day cooldown after selling.",
+    "pattern": "Dynamic Programming",
+    "complexity": "O(n) / O(1)",
+    "trap": "State-machine DP (hold, sold, rest). Greedy local peaks fail because selling one day earlier can avoid missing a bigger rally.",
+    "cpp": "Initialize hold = -prices[0], sold = 0, rest = 0, and compute next states into temporaries before overwriting."
+  },
+  {
+    "id": "unique-paths-ii",
+    "title": "Unique Paths II",
+    "prompt": "In an m×n grid with obstacles (1s), count distinct paths from top-left to bottom-right moving only right or down.",
+    "pattern": "Dynamic Programming",
+    "complexity": "O(m·n) / O(n)",
+    "trap": "2D/1D Grid DP. Combinatorics C(m+n-2, m-1) cannot account for arbitrary obstacles.",
+    "cpp": "Set dp[c] = 0 whenever grid[r][c] == 1 (including grid[0][0]); use long long if intermediate cells can overflow 32-bit int."
+  }
+]
